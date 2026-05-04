@@ -371,7 +371,71 @@ body.dark .search-item:hover{background:#261f16}
 .fav-drawer{display:none;position:fixed;right:18px;top:76px;width:min(360px,calc(100vw - 36px));max-height:72vh;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14);z-index:500;padding:1rem}
 .fav-drawer.on{display:block;animation:fadeIn .18s}.fav-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}.fav-title{font-family:Cormorant Garamond,serif;font-size:20px;font-weight:600}.fav-empty{font-size:13px;color:var(--muted);line-height:1.6;padding:.7rem}.fav-item{border:1px solid var(--border);border-radius:12px;padding:.75rem;margin-bottom:7px}.fav-item-title{font-size:13.5px;font-weight:500}.fav-item-type{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:2px}.fav-item-row{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .reveal{opacity:0;transform:translateY(10px);animation:rise .35s forwards}@keyframes rise{to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){.header-top{padding:.5rem 1rem}.header-banner{padding:.5rem 1rem;flex-direction:column;align-items:flex-start;gap:.5rem}.header-tagline{font-size:14px}.hero{padding:1.3rem}.hero-title{font-size:32px}.tools-row{grid-template-columns:1fr}.nav{width:100%}.logo{padding-bottom:.4rem}}
+@media(max-width:760px){
+  /* Header */
+  .header-top{
+    padding:.6rem 1rem;
+    flex-wrap:wrap;
+    gap:.4rem;
+  }
+  .logo-wrap{flex:1;min-width:0}
+  .logo{font-size:24px}
+  .logo-slogan{font-size:13px;max-width:100%}
+  .header-tools{
+    display:flex;
+    gap:6px;
+    width:100%;
+    order:3;
+  }
+  .icon-btn{
+    flex:1;
+    text-align:center;
+    font-size:11.5px;
+    padding:.4rem .5rem;
+  }
+  /* Nav */
+  nav{
+    padding:0 .5rem;
+    -webkit-overflow-scrolling:touch;
+  }
+  .nb{
+    font-size:12px;
+    padding:.55rem .7rem .75rem;
+  }
+  /* Main content */
+  main{padding:1rem .85rem 2rem}
+  /* Timeline horizontal → vertical en móvil */
+  .horizontal-timeline{
+    grid-template-columns:1fr!important;
+    overflow-x:visible;
+    gap:8px;
+  }
+  .horizontal-timeline:before{display:none}
+  .h-era{min-height:auto}
+  .era-detail-grid{grid-template-columns:1fr!important}
+  .timeline-hero{flex-direction:column;align-items:flex-start;padding:1rem}
+  .timeline-hero h2{font-size:22px}
+  /* Eras grid */
+  .era-grid{grid-template-columns:repeat(2,1fr)}
+  /* Comp cards */
+  .comp-grid{grid-template-columns:1fr}
+  .era-mini-composers{grid-template-columns:1fr}
+  /* Formas */
+  .forma-grid{grid-template-columns:repeat(2,1fr)}
+  /* Quiz */
+  .quiz-options{grid-template-columns:1fr}
+  /* Juegos tabs */
+  .juegos-tabs{gap:6px}
+  .jtab{font-size:12px;padding:.5rem .85rem}
+  /* Mapa */
+  .region-grid{grid-template-columns:1fr}
+  .mapa-wrap{flex-direction:column}
+  /* Nombres */
+  .nom-cards{grid-template-columns:1fr}
+  .nom-tonos{grid-template-columns:1fr}
+  /* Music modal */
+  .music-box{max-height:90vh;border-radius:14px}
+}
 
 
 
