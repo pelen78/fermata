@@ -1,206 +1,333 @@
-// Fragmentos y retratos acreditados en el diálogo de la sala.
-(() => {
-  const tracks = [
-    {
-      id: 'beethoven', title: 'Sinfonía', number: 'n.º 5', name: 'Sinfonía n.º 5',
-      given: 'Ludwig van', family: 'Beethoven', catalog: 'Op. 67', movement: 'Allegro con brio',
-      part: 'Primer movimiento', context: 'Viena, 1808',
-      note: 'Tres notas cortas y una larga. Después de una pausa, la orquesta repite el mismo ritmo un poco más grave.',
-      cue: 'Prueba a cantar «ta, ta, ta, taaa». Escucha cuánto dura la última nota antes de que empiece el siguiente grupo.'
-    },
-    {
-      id: 'bach', title: 'Suite para violonchelo', number: 'n.º 1', name: 'Suite para violonchelo n.º 1',
-      given: 'Johann Sebastian', family: 'Bach', catalog: 'BWV 1007', movement: 'Preludio',
-      part: 'Preludio', context: 'Hacia 1720',
-      note: 'Suena un solo violonchelo. Empieza con una nota grave y enseguida sube. Las notas van y vienen como una ola.',
-      cue: 'Sigue la nota más grave. Intenta tararearla mientras las demás suben y bajan.'
-    },
-    {
-      id: 'mozart', title: 'Serenata', number: 'n.º 13', name: 'Pequeña serenata nocturna',
-      given: 'Wolfgang Amadeus', family: 'Mozart', catalog: 'K. 525', movement: 'Allegro',
-      part: 'Primer movimiento', context: 'Viena, 1787',
-      note: 'Los instrumentos empiezan juntos con una melodía que sube a saltos. Un momento después se oye una respuesta más ligera y rápida.',
-      cue: 'Mueve la mano hacia arriba cuando suba la melodía. Fíjate en el momento en que cambia de dirección.'
+function player(i) {
+  const t = tracks[i];
+  const b = waves[t.id]
+    .map(
+      (a, j) =>
+        '<rect class="bar" x="' +
+        j * 4 +
+        '" y="' +
+        (50 - a / 2) +
+        '" width="2.5" height="' +
+        a +
+        '" rx="1.2"/>',
+    )
+    .join('');
+  return (
+    '<div class="player" data-track="' +
+    i +
+    '"><button class="round play" data-play="' +
+    i +
+    '" aria-label="Reproducir fragmento">' +
+    icon('play') +
+    '</button><div class="wave"><svg aria-hidden="true" viewBox="0 0 428 100" preserveAspectRatio="none">' +
+    b +
+    '</svg><input type="range" aria-label="Posición del fragmento en segundos" min="0" step="0.1" max="30" value="0"></div><div class="clock"><time>0:00</time><span>/</span><span>0:30</span></div></div>'
+  );
+}
+function syncAudio() {
+  const live = !music.paused && !music.ended;
+  $$('.player').forEach((p) => {
+    const active = +p.dataset.track === current,
+      pos = active ? Math.min(30, music.currentTime || 0) : 0,
+      btn = $('button', p),
+      playing = active && live;
+    if (btn.dataset.running !== String(playing)) {
+      btn.dataset.running = playing;
+      btn.innerHTML = icon(playing ? 'pause' : 'play');
+      btn.setAttribute(
+        'aria-label',
+        playing ? 'Pausar fragmento' : pos > 29.9 ? 'Repetir fragmento' : 'Reproducir fragmento',
+      );
     }
-  ];
-  const get = id => document.getElementById(id);
-  const clip = get('clip');
-  const play = get('play-clip');
-  const seek = get('seek');
-  const rows = get('program-list');
-  const feature = document.querySelector('.feature');
-  let current = 0;
-  const number = n => String(n).padStart(2, '0');
-  const clock = seconds => '0:' + number(Math.min(30, Math.floor(seconds || 0)));
-
-  function updatePlayer() {
-    const playing = !clip.paused && !clip.ended;
-    feature.classList.toggle('is-playing', playing);
-    play.querySelector('span').textContent = playing ? 'Pausar' : clip.ended ? 'Volver a escuchar' : clip.currentTime ? 'Continuar' : 'Escuchar fragmento';
-    get('time-display').textContent = clock(clip.currentTime) + ' / 0:30';
-    seek.value = clip.currentTime;
-    seek.disabled = !Number.isFinite(clip.duration);
-    seek.style.setProperty('--played', (Number(seek.value) / Number(seek.max) * 100) + '%');
-    seek.setAttribute('aria-valuetext', clock(clip.currentTime) + ' de 30 segundos');
-  }
-
-  function updateSaved() {
-    const saved = getFavs().some(item => item.key === 'Obra:' + favoriteTitle());
-    const btn = get('save-track');
-    btn.setAttribute('aria-pressed', String(saved));
-    btn.setAttribute('aria-label', saved ? 'Quitar obra de mi colección' : 'Guardar obra en mi colección');
-    btn.title = btn.getAttribute('aria-label');
-  }
-
-  function favoriteTitle() {
-    const t = tracks[current];
-    return t.name + ' — ' + t.family;
-  }
-
-  function selectTrack(index) {
-    current = (index + tracks.length) % tracks.length;
-    const t = tracks[current];
-    const serial = number(current + 1);
-    clip.pause();
-    clip.src = 'assets/' + t.id + '.mp3';
-    clip.load();
-    get('audio-status').textContent = '';
-    get('sheet-name').textContent = t.title;
-    get('sheet-number').textContent = t.number;
-    get('sheet-part').textContent = t.part;
-    get('sheet-composer').textContent = t.given + ' ' + t.family;
-    get('sheet-context').textContent = t.context;
-    get('sheet-movement').textContent = t.id === 'bach' ? t.catalog : t.movement;
-    get('listening-note').textContent = t.note;
-    get('sheet-cue').textContent = t.cue;
-    get('portrait').src = 'assets/' + t.id + '.jpg';
-    get('cover-given').textContent = t.given;
-    get('cover-family').textContent = t.family;
-    get('cover-work').textContent = t.name + ' · ' + t.catalog;
-    get('sleeve-number').textContent = 'F—' + serial;
-    get('record-position').textContent = 'Disco ' + serial + ' / ' + number(tracks.length);
-    get('artist-link').textContent = 'Conocer a ' + t.family + ' →';
-    Array.from(rows.children).forEach((row,i) => row.setAttribute('aria-pressed', String(i === current)));
-    updatePlayer();
-    updateSaved();
-  }
-
-  tracks.forEach((t, i) => {
-    const row = document.createElement('button');
-    row.className = 'program-row';
-    row.innerHTML = '<span class="track-index">' + number(i+1) + '</span><img alt="" width="54" height="60" src="assets/' + t.id + '.jpg"><span class="program-work"><strong>' + t.name + '</strong><small>' + t.family + ' · ' + t.movement + '</small></span><span class="row-indicator" aria-hidden="true">↗</span>';
-    row.onclick = () => {
-      selectTrack(i);
-      get('work-title').scrollIntoView({block:'center'});
-      play.focus({preventScroll:true});
-    };
-    rows.append(row);
-  });
-
-  play.addEventListener('click', async () => {
-    if (!clip.paused) { clip.pause(); return; }
-    const track = current;
-    if (clip.ended) clip.currentTime = 0;
-    try {
-      get('audio-status').textContent = '';
-      await clip.play();
-      if (current !== track) return;
-      updatePlayer();
-    } catch (error) {
-      if (error.name !== 'AbortError' && current === track) get('audio-status').textContent = 'No se pudo reproducir el fragmento. Intenta escucharlo de nuevo.';
+    $('time', p).textContent = '0:' + String(Math.floor(pos + 0.019)).padStart(2, '0');
+    $('input', p).value = pos;
+    $('input', p).setAttribute('aria-valuetext', $('time', p).textContent + ' de 30 segundos');
+    const n = Math.round((pos / 30) * 107);
+    if (p.dataset.n !== String(n)) {
+      $$('.bar', p).forEach((el, i) => el.classList.toggle('played', i < n));
+      p.dataset.n = n;
     }
   });
-  ['loadedmetadata','emptied','play','pause','ended','timeupdate'].forEach(type => clip.addEventListener(type, updatePlayer));
-  seek.addEventListener('input', () => { if (Number.isFinite(clip.duration)) clip.currentTime = Number(seek.value); });
-  get('previous-track').onclick = () => selectTrack(current - 1);
-  get('next-track').onclick = () => selectTrack(current + 1);
-  get('save-track').onclick = () => saveFavorite('Obra', favoriteTitle(), tracks[current].catalog);
-  document.addEventListener('collectionchange', updateSaved);
-  get('artist-link').onclick = () => {
-    showTab('compositores');
-    filtrarComp('todos', document.querySelector('.cfbtn'));
-    selComp(tracks[current].id);
-  };
+  const cues = $$('.cue');
+  cues.forEach((el, i) => {
+    let on =
+      +el.dataset.listen === current &&
+      music.currentTime >= +el.dataset.at &&
+      (!cues[i + 1] || music.currentTime < +cues[i + 1].dataset.at);
+    el.setAttribute('aria-current', String(on));
+  });
+}
+function useTrack(i) {
+  if (i !== current) {
+    music.pause();
+    current = i;
+    music.src = 'media/' + tracks[i].id + '.mp3';
+    music.load();
+  }
+}
+function startMusic() {
+  stopRadio();
+  music.play().catch((e) => {
+    if (e.name !== 'AbortError') message('No se pudo reproducir. Intenta de nuevo.');
+  });
+}
+function play(i) {
+  useTrack(i);
+  if (!music.paused) music.pause();
+  else {
+    if (music.ended || music.currentTime >= 29.95) music.currentTime = 0;
+    startMusic();
+  }
+  syncAudio();
+}
+function showSlide(i) {
+  const refocus = document.activeElement.closest('#featureCopy button')
+    ? '.hero-author'
+    : document.activeElement.closest('#mainPlayer button')
+      ? '#mainPlayer button'
+      : null;
+  slide = (i + tracks.length) % tracks.length;
+  const t = tracks[slide];
+  if (slide !== current) useTrack(slide);
+  $('.hero').dataset.slide = slide;
+  $$('.scenes img').forEach((img, j) => img.classList.toggle('active', slide === j));
+  const el = $('#featureCopy');
+  el.classList.remove('reveal');
+  el.innerHTML =
+    '<h1>' +
+    t.display +
+    '</h1><button class="hero-author" data-open="person:' +
+    t.id +
+    '">' +
+    t.name +
+    '</button><p>' +
+    t.text +
+    '</p>';
+  $('#featureLabel').textContent = slide === featuredTrack ? 'Obra del día' : 'Escucha guiada';
+  requestAnimationFrame(() => el.classList.add('reveal'));
+  $('#mainPlayer').innerHTML = player(slide);
+  $('#guideButton').dataset.open = 'listen:' + slide;
+  $('#featureSave').dataset.save = 'listen:' + slide;
+  $$('#dots button').forEach((el, j) => el.setAttribute('aria-current', String(j === slide)));
+  syncSaved();
+  syncAudio();
+  if (refocus) $(refocus).focus({ preventScroll: true });
+}
+function trackPage(i) {
+  const t = tracks[i];
+  return (
+    topLine('Guía de escucha', t.title, 'listen:' + i) +
+    '<button class="byline" data-open="person:' +
+    t.id +
+    '">' +
+    t.name +
+    '</button><div class="hint">' +
+    t.stamp +
+    '</div><div class="lightPlayer">' +
+    player(i) +
+    '</div><p class="lead">' +
+    t.intro +
+    '</p><h3>Qué escuchar</h3><p class="hint">Toca un momento para escucharlo de nuevo.</p><div class="cues">' +
+    t.notes
+      .map(
+        ([n, title, copy]) =>
+          '<button class="cue" data-at="' +
+          n +
+          '" data-listen="' +
+          i +
+          '"><time>0:' +
+          String(n).padStart(2, '0') +
+          '</time><span><strong>' +
+          title +
+          '</strong>' +
+          copy +
+          '</span></button>',
+      )
+      .join('') +
+    '</div><p class="lead">' +
+    t.read +
+    '</p>' +
+    listeningExtras(i) +
+    '<h3>Conoce al compositor</h3>' +
+    bioRow(getPerson(t.id))
+  );
+}
+function storyPage(i) {
+  const s = stories[i];
+  return (
+    topLine(s.category + ' · 1 min de lectura', s.title, 'story:' + i) +
+    '<div class="hint">' +
+    s.subtitle +
+    '</div><img class="banner-art" src="media/' +
+    s.image +
+    '.jpg" alt="' +
+    (i ? 'Nenúfares, de Claude Monet' : 'Bailarinas azules, de Edgar Degas') +
+    '"><div class="reading">' +
+    s.paragraphs.map((p) => '<p>' + p + '</p>').join('') +
+    '</div><div class="reading-actions">' +
+    link(spotify(s.query), 'Buscar en Spotify', 'solid') +
+    (s.href ? link(s.href, 'Ver el ballet en YouTube') : youtube(s.query)) +
+    '</div><h3>Sobre el compositor</h3>' +
+    bioRow(getPerson(s.artist)) +
+    '<p class="source">Más información en ' +
+    link(s.more, s.source) +
+    '</p>'
+  );
+}
 
-  const radio = get('station-audio');
-  const radioConsole = get('radio-console');
-  const stations = Array.from(document.querySelectorAll('.radio-stations button'));
-  const status = get('station-status');
-  const signalError = 'Se perdió la señal. Elige la estación de nuevo para reconectar.';
-  stations.forEach(button => {
-    button.addEventListener('click', async () => {
-      const stream = button.dataset.stream;
-      radioConsole.hidden = false;
-      get('station-name').textContent = button.querySelector('strong').textContent;
-      stations.forEach(row => row.setAttribute('aria-pressed', String(row === button)));
-      if (radio.src !== stream || radio.error || radio.ended) radio.src = stream;
-      radioConsole.scrollIntoView({block:'nearest'});
-      try {
-        await radio.play();
-      } catch (error) {
-        if (error.name !== 'AbortError' && radio.src === stream) status.textContent = signalError;
-      }
-    });
-  });
-  function updateRadioStatus(event) {
-    if (!radio.hasAttribute('src')) {
-      radioConsole.hidden = true;
-      stations.forEach(row => row.setAttribute('aria-pressed', 'false'));
-      return;
-    }
-    if (radio.error || radio.ended) status.textContent = signalError;
-    else if (radio.paused) status.textContent = 'En pausa';
-    else if (event.type === 'waiting' || radio.readyState < radio.HAVE_FUTURE_DATA) status.textContent = 'Conectando con la estación…';
-    else status.textContent = 'Al aire';
-  }
-  ['emptied','loadstart','play','playing','waiting','pause','ended','error'].forEach(type => radio.addEventListener(type, updateRadioStatus));
+function listeningExtras(i) {
+  const a = listeningNotes[i],
+    t = tracks[i];
+  return `<details class="more"><summary>Notas de escucha</summary>
+  <p class="hint">${a.title} ${a.number} · ${a.part} · ${a.context}</p><p>${a.note}</p><p class="aside">${a.cue}</p></details>
+  <div class="reading-actions">${link(spotify(t.query), 'Buscar la obra completa en Spotify', 'solid')}${youtube(t.query)}</div>`;
+}
 
-  const nav = Array.from(document.querySelectorAll('.nb[data-tab]'));
-  const select = get('section-select');
-  nav.forEach(button => {
-    select.add(new Option(button.textContent, button.dataset.tab));
-    button.onclick = () => showTab(button.dataset.tab);
-  });
-  select.onchange = () => showTab(select.value);
-  function navigateFromLocation() {
-    const id = location.hash.slice(1);
-    if (id === 'chat') history.replaceState(null, '', '#escucha');
-    showTab(nav.some(b => b.dataset.tab === id) ? id : 'escucha');
+let featuredDay, featuredTrack, midnightTimer;
+// Se cuentan días del calendario local, incluso cuando cambia el horario.
+function refreshDailyTrack() {
+  const now = new Date(),
+    day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+  if (day !== featuredDay && (music.paused || music.ended) && !panel.open) {
+    featuredDay = day;
+    featuredTrack = ((day % tracks.length) + tracks.length) % tracks.length;
+    const requested = current < 0 ? idTrack(location.hash.slice(1)) : -1;
+    showSlide(requested < 0 ? featuredTrack : requested);
   }
-  window.addEventListener('hashchange', navigateFromLocation);
-  document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', e => {
-    if (e.target === dialog && !e.target.closest('.dialog-head')) {
-      const rect = dialog.getBoundingClientRect();
-      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
-    }
-  }));
-  document.addEventListener('keydown', e => {
-    if (e.target.matches('.comp-card, .fc') && (e.key === ' ' || e.key === 'Enter')) {
-      e.preventDefault();
-      e.target.click();
+  clearTimeout(midnightTimer);
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  midnightTimer = setTimeout(refreshDailyTrack, midnight - now);
+}
+
+let station = -1,
+  radioTimer,
+  radioStatus = '';
+function radioPage() {
+  return (
+    topLine('Sala de escucha', 'Radio en vivo') +
+    `<p class="hint">Elige una estación. Puedes seguir escuchando mientras lees.</p>
+ <div id="liveNote" role="status"></div><div id="console" role="group" aria-label="Radio clásica en vivo" hidden>
+ <strong id="tuned"></strong><span class="hint" role="status" id="signal"></span>
+ <div class="volume"><button class="round" data-do="radio-pause"></button>
+ <label for="level">Volumen</label><input id="level" type="range" min="0" max="1" value="${broadcast.volume}" step="0.05">
+ <button class="round" aria-label="Detener radio" data-do="stop">${icon('stop')}</button></div></div><div role="group" aria-label="Elige una estación y escucha su programación aquí mismo.">` +
+    stations
+      .map(([n, c], i) => {
+        const [origin, copy] = stationNotes[n];
+        return `<button class="list-item station" data-radio="${i}" aria-controls="broadcast">${icon('radio')}<span><strong>${n}</strong><small>${origin}</small><small>${copy}</small></span><span class="radioIcon">${icon('play')}</span></button>`;
+      })
+      .join('') +
+    '</div>'
+  );
+}
+function syncRadio(status = radioStatus) {
+  radioStatus = status;
+  const bar = $('#radioBar'),
+    tuned = station >= 0;
+  bar.hidden = !tuned;
+  document.body.classList.toggle('live-on', tuned);
+  if (tuned)
+    bar.innerHTML =
+      icon('radio') +
+      '<button data-open="radio">' +
+      stations[station][0] +
+      ' · ' +
+      status +
+      '</button><button class="round" aria-label="Detener radio" data-do="stop">' +
+      icon('stop') +
+      '</button>';
+  const box = $('#console');
+  if (!box) return;
+  box.hidden = !tuned;
+  if (tuned) {
+    $('#tuned').innerHTML = link(stations[station][3], stations[station][0]);
+    $('#signal').textContent = status;
+    const b = $('[data-do="radio-pause"]');
+    b.innerHTML = icon(broadcast.paused ? 'play' : 'pause');
+    b.setAttribute('aria-label', broadcast.paused ? 'Escuchar' : 'Pausar');
+  }
+  $$('.station').forEach((el, i) => {
+    el.setAttribute('aria-pressed', String(station === i));
+    $('.radioIcon', el).innerHTML = icon(station === i ? 'stop' : 'play');
+  });
+}
+function stopRadio() {
+  clearTimeout(radioTimer);
+  station = -1;
+  broadcast.pause();
+  if (broadcast.hasAttribute('src')) {
+    broadcast.removeAttribute('src');
+    broadcast.load();
+  }
+  syncRadio('');
+}
+function unavailable(i) {
+  if (i !== station || i < 0) return;
+  stopRadio();
+  const msg = 'Se perdió la señal. Elige la estación de nuevo para reconectar.';
+  if ($('#liveNote')) $('#liveNote').innerHTML = msg + ' ' + link(stations[i][3], 'Abrir la emisora');
+  else message(msg);
+}
+function resumeRadio() {
+  const chosen = station;
+  music.pause();
+  clearTimeout(radioTimer);
+  radioTimer = setTimeout(() => unavailable(chosen), 15000);
+  broadcast.play().catch((e) => {
+    if (e.name !== 'AbortError') unavailable(chosen);
+  });
+  syncRadio('Conectando…');
+}
+function playRadio(i) {
+  if (i === station) return stopRadio();
+  stopRadio();
+  station = i;
+  $('#liveNote').textContent = '';
+  broadcast.src = stations[i][2];
+  resumeRadio();
+  $('#console').scrollIntoView({ block: 'nearest' });
+}
+function setupAudio() {
+  // La edición publicada de Fermata empieza por WQXR.
+  stations.sort(([a], [b]) => Object.keys(stationNotes).indexOf(a) - Object.keys(stationNotes).indexOf(b));
+  for (const e of ['timeupdate', 'play', 'pause', 'ended', 'loadedmetadata', 'seeked'])
+    music.addEventListener(e, syncAudio);
+  music.addEventListener('play', () => {
+    if (station >= 0) stopRadio();
+  });
+  broadcast.addEventListener('play', () => {
+    if (!broadcast.paused) music.pause();
+  });
+  broadcast.addEventListener('playing', () => {
+    clearTimeout(radioTimer);
+    if (station >= 0) syncRadio('En vivo');
+  });
+  broadcast.addEventListener('waiting', () => {
+    if (station >= 0 && !broadcast.paused) syncRadio('Conectando…');
+  });
+  broadcast.addEventListener('pause', () => {
+    if (station >= 0 && broadcast.paused) {
+      clearTimeout(radioTimer);
+      syncRadio('En pausa');
     }
   });
-  updateThemeButton();
-  let featuredDay;
-  let midnightTimer;
-  function refreshDailyTrack() {
-    const now = new Date();
-    // Count local calendar dates equally, even when a day lasts 23 or 25 hours.
-    const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
-    if (day !== featuredDay && (clip.paused || clip.ended)) {
-      featuredDay = day;
-      const index = (day % tracks.length + tracks.length) % tracks.length;
-      if (!clip.hasAttribute('src') || index !== current) selectTrack(index);
+  broadcast.addEventListener('error', () => {
+    if (broadcast.error) unavailable(station);
+  });
+  broadcast.addEventListener('ended', () => unavailable(station));
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.closest('.wave')) {
+      useTrack(+t.closest('.player').dataset.track);
+      music.currentTime = Number(t.value);
+      syncAudio();
     }
-    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    clearTimeout(midnightTimer);
-    midnightTimer = setTimeout(refreshDailyTrack, midnight - now);
-  }
-  clip.addEventListener('ended', refreshDailyTrack);
+    if (t.id === 'level') broadcast.volume = Number(t.value);
+  });
+  music.addEventListener('ended', refreshDailyTrack);
   window.addEventListener('pageshow', refreshDailyTrack);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) refreshDailyTrack();
   });
   refreshDailyTrack();
-  navigateFromLocation();
-})();
+}
