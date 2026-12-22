@@ -3,558 +3,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fermata</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Fermata · Guía de música clásica</title>
+<meta name="description" content="Escucha fragmentos de música clásica y recorre sus obras, compositores y épocas.">
+<link rel="preload" href="assets/fonts/bricolagegrotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:DM Sans,sans-serif;background:#faf8f3;color:#1a1710;min-height:100vh}
-:root{--gold:#b8860b;--cream:#faf8f3;--ink:#1a1710;--muted:#6b6455;--border:rgba(184,134,11,0.22);--white:#fff}
-/* ===== HEADER REDESIGN WITH BANNER ===== */
-header{
-  background:#fff;
-  border-bottom:1px solid var(--border);
-  padding:0;
-  position:sticky;
-  top:0;
-  z-index:100;
-  box-shadow:0 4px 20px rgba(60,45,15,.06);
-}
-.header-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:.65rem 2rem .5rem;
-  gap:1rem;
-}
-.logo-wrap{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
-.logo-slogan{font-size:18px;color:var(--muted);font-style:italic;font-family:Cormorant Garamond,serif;max-width:600px;line-height:1.4}
-.logo{font-family:Cormorant Garamond,serif;font-size:32px;font-weight:600;color:var(--ink);letter-spacing:.02em;flex-shrink:0}
-nav{display:flex;gap:0;overflow-x:auto;padding:0 1.5rem;background:linear-gradient(to bottom,#f5f0e8,#fff);border-top:1px solid var(--border);box-shadow:inset 0 2px 6px rgba(184,134,11,.07)}
-nav::-webkit-scrollbar{display:none}
-.logo em{color:var(--gold);font-style:normal}
-.header-banner{
-  background:linear-gradient(90deg,#fffdf5 0%,#fff9e8 40%,#faf5e4 100%);
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  padding:.6rem 2rem;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:1.5rem;
-  flex-wrap:wrap;
-}
-.header-banner-text{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;min-width:0}
-.header-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);font-weight:700;white-space:nowrap;flex-shrink:0}
-.header-tagline{font-family:Cormorant Garamond,serif;font-size:17px;font-weight:600;color:var(--ink);line-height:1.3;font-style:italic}
-.header-banner-actions{display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap}
-.banner-btn{border:1.5px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:.4rem 1rem;font-size:12.5px;cursor:pointer;font-family:DM Sans,sans-serif;font-weight:500;transition:all .18s;white-space:nowrap}
-.banner-btn:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 4px 10px rgba(184,134,11,.12)}
-.banner-btn.primary{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.banner-btn.primary:hover{background:#2d2820;border-color:#2d2820}
-nav::-webkit-scrollbar{display:none}
-.nb{background:none;border:none;border-bottom:3px solid transparent;padding:.6rem 1rem .85rem;font-size:13px;font-family:DM Sans,sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s;font-weight:400}
-.nb:hover{color:var(--ink)}
-.nb.on{color:var(--ink);border-bottom-color:var(--gold);font-weight:500}
-.header-tools{display:flex;align-items:center;gap:8px}
-/* Dark mode for new header elements */
-body.dark .header-banner{background:linear-gradient(90deg,#1c1710 0%,#201a10 100%)}
-body.dark .header-top,body.dark nav{background:#0f0d0a}
+/* Estructura de la guía */
+.tab:not(#t-escucha) { padding-block:10px 20px; }
+.tab:not(.on), .juego-panel:not(.on), .era-detail-card:not(.on),
+.comp-detail:not(.on), .quiz-explain:not(.on), .ad-result:not(.on),
+.pz-result:not(.on), .pz-explain:not(.on), .ad-next:not(.on), .pz-next:not(.on),
+.quiz-next, .search-panel:not(.on) { display:none; }
 
-/* ===== JUEGOS TAB ===== */
-.juegos-header{margin-bottom:1.25rem}
-.juegos-kicker{font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:.6rem}
-.juegos-tabs{display:flex;gap:8px;flex-wrap:wrap}
-.jtab{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:.6rem 1.25rem;font-size:13.5px;cursor:pointer;font-family:DM Sans,sans-serif;color:var(--muted);transition:all .18s;font-weight:400}
-.jtab:hover{border-color:var(--gold);color:var(--ink);transform:translateY(-1px)}
-.jtab.on{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:500;box-shadow:0 4px 12px rgba(184,134,11,.25)}
-.juego-panel{display:none}
-.juego-panel.on{display:block;animation:fadeIn .2s}
-body.dark .jtab{background:#1b1712}
-body.dark .jtab.on{background:var(--gold)}
-main{max-width:900px;margin:0 auto;padding:1.5rem 1.5rem 2rem}
-.tab{display:none}.tab.on{display:block}
-/* ERAS */
-.era-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:1.5rem}
-.ec{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.85rem;cursor:pointer;transition:all .15s}
-.ec:hover,.ec.on{border-color:var(--gold);background:#fffdf5;box-shadow:0 2px 10px rgba(184,134,11,.1)}
-.ea{width:20px;height:3px;border-radius:2px;margin-bottom:.5rem}
-.en{font-family:Cormorant Garamond,serif;font-size:14px;font-weight:600;color:var(--ink);line-height:1.2}
-.ey{font-size:10px;color:var(--muted);font-weight:300;margin-top:2px}
-.era-panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:none}
-.ep-head{display:flex;align-items:baseline;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
-.ep-name{font-family:Cormorant Garamond,serif;font-size:24px;font-weight:600}
-.ep-years{font-size:13px;color:var(--muted);font-weight:300}
-.ep-desc{font-size:13.5px;color:var(--muted);line-height:1.72;margin-bottom:1.1rem}
-.lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500;margin-bottom:.5rem}
-.ep-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.1rem}
-.etag{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:12px;color:var(--ink)}
-.comp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.cc{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:.7rem .9rem}
-.cc-name{font-size:13.5px;font-weight:500;color:var(--ink);margin-bottom:2px}
-.cc-years{font-size:11px;color:var(--muted)}
-.cc-note{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5;font-style:italic}
-.cc-links{display:flex;gap:6px;margin-top:8px}
-.cc-link{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;text-decoration:none;transition:opacity .15s}
-.cc-link:hover{opacity:.8}
-.cc-link.yt{background:#ff0000;color:#fff}
-.cc-link.sp{background:#1db954;color:#fff}
-/* FORMAS */
-.forma-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin-bottom:1.5rem}
-.fc{background:#fff;border:1.5px solid #e0d8c8;border-radius:13px;padding:1rem 1.1rem;cursor:pointer;transition:all .15s}
-.fc:hover{border-color:var(--gold);background:#fffdf5}
-.fc.on{border-color:#5050aa;border-width:2px}
-.fc-name{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:3px}
-.fc-sub{font-size:12px;color:var(--muted);font-weight:300}
-.forma-panel{background:#f5f3ee;border-radius:14px;padding:1.4rem 1.5rem;display:none}
-.fp-title{font-family:Cormorant Garamond,serif;font-size:21px;font-weight:600;color:var(--ink);margin-bottom:.5rem}
-.fp-desc{font-size:13.5px;color:var(--ink);line-height:1.72;margin-bottom:1rem}
-.fp-movs-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500;margin-bottom:.55rem}
-.fp-movs{list-style:none;margin-bottom:1.1rem}
-.fp-movs li{display:flex;gap:10px;padding:.45rem 0;border-bottom:1px dashed rgba(184,134,11,.2);font-size:13.5px;color:var(--ink);line-height:1.6;align-items:flex-start}
-.fp-movs li:last-child{border-bottom:none}
-.fp-movs li::before{content:attr(data-n);min-width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.fp-example{border-left:3px solid var(--gold);padding:.65rem 1rem;background:#fff;border-radius:0 10px 10px 0;font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:1rem}
-.fp-ej-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500;margin-bottom:.6rem;margin-top:.4rem}
-.fp-ejemplos{display:flex;flex-direction:column;gap:8px}
-.fp-ej{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.fp-ej-title{font-size:13.5px;font-weight:500;color:var(--ink);margin-bottom:2px}
-.fp-ej-desc{font-size:12px;color:var(--muted);line-height:1.5}
-.fp-ej-links{display:flex;gap:6px;flex-shrink:0}
-.fp-ej-link{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:500;text-decoration:none;white-space:nowrap;transition:opacity .15s}
-.fp-ej-link:hover{opacity:.8}
-.fp-ej-link.yt{background:#ff0000;color:#fff}
-.fp-ej-link.sp{background:#1db954;color:#fff}
-.tempo-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:.5rem}
-.tempo-table tr{border-bottom:1px solid var(--border)}
-.tempo-table tr:last-child{border-bottom:none}
-.tempo-table td{padding:.4rem .5rem;color:var(--ink);line-height:1.5}
-.tempo-table td:first-child{font-weight:500;width:110px}
-.tempo-table td:last-child{color:var(--muted);font-size:11px}
-/* COMPOSITORES */
-.comp-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem}
-.cfbtn{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:4px 13px;font-size:12px;cursor:pointer;color:var(--muted);font-family:DM Sans,sans-serif;transition:all .15s}
-.cfbtn:hover{border-color:var(--gold)}
-.cfbtn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
-.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.comp-card{background:#fff;border:1px solid var(--border);border-radius:13px;padding:1.1rem;cursor:pointer;transition:all .15s}
-.comp-card:hover{border-color:var(--gold);box-shadow:0 2px 10px rgba(184,134,11,.1)}
-.comp-card.on{border-color:var(--gold)}
-.comp-era-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.comp-era-label{font-size:11px;color:var(--muted);margin-bottom:.35rem}
-.comp-name{font-family:Cormorant Garamond,serif;font-size:17px;font-weight:600;color:var(--ink);margin-bottom:1px}
-.comp-life{font-size:11.5px;color:var(--muted);margin-bottom:.5rem}
-.comp-tagline{font-size:12.5px;color:var(--muted);line-height:1.55;font-style:italic}
-.comp-detail{background:#f5f3ee;border-radius:13px;padding:1.4rem 1.5rem;margin-top:1rem;display:none}
-.comp-detail.on{display:block}
-.cd-name{font-family:Cormorant Garamond,serif;font-size:22px;font-weight:600;color:var(--ink);margin-bottom:.2rem}
-.cd-sub{font-size:12px;color:var(--muted);margin-bottom:1rem}
-.cd-bio{font-size:13.5px;color:var(--ink);line-height:1.72;margin-bottom:1rem}
-.cd-obras-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500;margin-bottom:.55rem}
-.cd-obras{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
-.cd-obra{background:#fff;border:1px solid var(--border);border-radius:9px;padding:.55rem .85rem;font-size:13px;color:var(--ink)}
-.cd-obra strong{display:block;font-weight:500;margin-bottom:1px}
-.cd-obra span{font-size:12px;color:var(--muted)}
-.cd-curiosidad{border-left:3px solid var(--gold);padding:.6rem 1rem;background:#fff;border-radius:0 9px 9px 0;font-size:13px;color:var(--muted);line-height:1.6}
-/* CHAT */
-.chat-intro{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
-.chat-intro-icon{width:40px;height:40px;border-radius:50%;background:var(--cream);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:Cormorant Garamond,serif;font-size:20px;color:var(--gold);flex-shrink:0}
-.chat-intro-text{font-size:13px;color:var(--muted);line-height:1.6}
-.chat-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;height:480px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:.9rem 1rem .5rem}
-.chip{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer;color:var(--muted);font-family:DM Sans,sans-serif;transition:all .15s}
-.chip:hover{border-color:var(--gold);color:var(--ink)}
-.msgs{flex:1;overflow-y:auto;padding:.5rem 1rem;display:flex;flex-direction:column;gap:12px}
-.msg{display:flex;gap:9px;align-items:flex-start;max-width:90%}
-.msg.u{align-self:flex-end;flex-direction:row-reverse}
-.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
-.av.ai{background:var(--cream);border:1px solid var(--border);color:var(--gold);font-family:Cormorant Garamond,serif;font-size:14px}
-.av.u{background:var(--gold);color:#fff;font-size:11px}
-.bub{padding:.6rem .95rem;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink);background:var(--cream);border:1px solid var(--border)}
-.msg.u .bub{background:#fff8e8;border-color:rgba(184,134,11,.3)}
-.typing-dot{display:inline-block;animation:blink 1s infinite}
-@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
-.cin-row{display:flex;gap:8px;padding:.9rem 1rem;border-top:1px solid var(--border);background:#fffdf5}
-.cin{flex:1;font-family:DM Sans,sans-serif;font-size:13.5px;padding:.55rem .9rem;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
-.cin:focus{border-color:var(--gold)}
-.sbtn{background:var(--gold);color:#fff;border:none;border-radius:10px;padding:0 1.2rem;font-size:13px;cursor:pointer;font-family:DM Sans,sans-serif;font-weight:500;transition:opacity .15s}
-.sbtn:hover{opacity:.85}.sbtn:disabled{opacity:.4;cursor:not-allowed}
-.api-note{font-size:12px;color:var(--muted);text-align:center;padding:.5rem 1rem 0;font-style:italic}
-/* TIMELINE */
-.tl-wrap{position:relative;padding:1rem 0 2rem}
-.tl-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--border);transform:translateX(-50%)}
-.tl-era{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:2rem;position:relative;cursor:pointer}
-.tl-era:nth-child(odd){flex-direction:row}
-.tl-era:nth-child(even){flex-direction:row-reverse}
-.tl-card{background:#fff;border:1.5px solid var(--border);border-radius:13px;padding:1rem 1.2rem;width:calc(50% - 2rem);transition:all .2s;cursor:pointer}
-.tl-card:hover{border-color:var(--gold);box-shadow:0 3px 14px rgba(184,134,11,.12)}
-.tl-card.active{border-color:var(--gold);background:#fffdf5}
-.tl-dot{position:absolute;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;border:3px solid #fff;margin-top:1.1rem;z-index:2;transition:transform .2s}
-.tl-era:hover .tl-dot{transform:translateX(-50%) scale(1.3)}
-.tl-name{font-family:Cormorant Garamond,serif;font-size:16px;font-weight:600;color:var(--ink)}
-.tl-years{font-size:11px;color:var(--muted);margin-bottom:.5rem}
-.tl-fact{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:.1rem}
-.tl-detail{background:#f5f3ee;border-radius:12px;padding:1.2rem;margin-top:.75rem;display:none;animation:fadeIn .2s}
-.tl-detail.on{display:block}
-@media(max-width:600px){
-  .tl-line{display:none}
-  .tl-era{flex-direction:column!important;margin-bottom:1rem}
-  .tl-card{width:100%!important}
-  .tl-dot{display:none}
-  .tl-era>div:first-child:not(.tl-card){display:none}
+.page-heading, .timeline-hero h2 {
+  font:800 clamp(35px,4.2vw,60px)/1 var(--display);
+  letter-spacing:-.045em;
 }
-@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
-.tl-comp-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:.6rem}
-.tl-comp-pill{background:#fff;border:1px solid var(--border);border-radius:20px;padding:2px 9px;font-size:11px;color:var(--ink)}
-/* MAPA */
-.mapa-wrap{display:flex;gap:1.5rem;flex-wrap:wrap}
-.mapa-svg-wrap{flex:1;min-width:280px;position:relative}
-.mapa-svg-wrap svg{width:100%;height:auto}
-.mapa-info{width:260px;flex-shrink:0}
-.mapa-placeholder{background:#f5f3ee;border-radius:13px;padding:1.2rem;height:100%;min-height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;color:var(--muted);font-size:13px;text-align:center}
-.mapa-country{fill:#e8dfc8;stroke:#fff;stroke-width:1.5;cursor:pointer;transition:fill .15s}
-.mapa-country:hover{fill:var(--gold-light,#f0e4a0)}
-.mapa-country.active{fill:var(--gold)}
-.mapa-dot{cursor:pointer;transition:r .15s}
-.mapa-dot:hover{r:9}
-.mapa-composer-card{background:#fff;border:1.5px solid var(--border);border-radius:13px;padding:1rem;margin-bottom:.75rem}
-.mapa-composer-card:last-child{margin-bottom:0}
-.mapa-cc-name{font-family:Cormorant Garamond,serif;font-size:15px;font-weight:600;color:var(--ink)}
-.mapa-cc-life{font-size:11px;color:var(--muted);margin-bottom:.3rem}
-.mapa-cc-note{font-size:12px;color:var(--muted);line-height:1.5}
-/* QUIZ */
-.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem}
-.quiz-score{font-size:13px;color:var(--muted)}
-.quiz-score strong{color:var(--gold);font-size:16px}
-.quiz-progress{height:6px;background:var(--cream);border-radius:3px;overflow:hidden;margin-bottom:1.5rem;border:1px solid var(--border)}
-.quiz-bar{height:100%;background:var(--gold);border-radius:3px;transition:width .4s}
-.quiz-q{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
-.quiz-q-num{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem}
-.quiz-q-text{font-family:Cormorant Garamond,serif;font-size:20px;color:var(--ink);line-height:1.4;margin-bottom:1.25rem}
-.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.quiz-opt{background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:.75rem 1rem;font-size:13.5px;cursor:pointer;text-align:left;font-family:DM Sans,sans-serif;color:var(--ink);transition:all .15s}
-.quiz-opt:hover:not(:disabled){border-color:var(--gold);background:#fffdf5}
-.quiz-opt.correct{background:#e8f5e9;border-color:#4caf50;color:#2e7d32}
-.quiz-opt.wrong{background:#fdecea;border-color:#e53935;color:#b71c1c}
-.quiz-opt:disabled{cursor:default}
-.quiz-explain{background:#f5f3ee;border-radius:10px;padding:.9rem 1.1rem;font-size:13px;color:var(--muted);line-height:1.65;margin-top:.75rem;display:none;animation:fadeIn .2s}
-.quiz-explain.on{display:block}
-.quiz-next{background:var(--gold);color:#fff;border:none;border-radius:10px;padding:.6rem 1.4rem;font-size:13px;cursor:pointer;font-family:DM Sans,sans-serif;margin-top:1rem;display:none;font-weight:500;transition:opacity .15s}
-.quiz-next:hover{opacity:.85}
-.quiz-final{text-align:center;padding:2rem 1rem}
-.quiz-final-score{font-family:Cormorant Garamond,serif;font-size:48px;color:var(--gold);font-weight:600}
-.quiz-final-msg{font-size:15px;color:var(--muted);margin:.5rem 0 1.5rem}
-.quiz-restart{background:var(--gold);color:#fff;border:none;border-radius:10px;padding:.7rem 1.8rem;font-size:14px;cursor:pointer;font-family:DM Sans,sans-serif;font-weight:500}
-/* ADIVINA */
-.ad-wrap{max-width:600px;margin:0 auto}
-.ad-pistas{display:flex;flex-direction:column;gap:8px;margin-bottom:1.25rem}
-.ad-pista{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;display:flex;align-items:flex-start;gap:.75rem;animation:fadeIn .3s}
-.ad-pista-n{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.ad-pista-txt{font-size:13.5px;color:var(--ink);line-height:1.6}
-.ad-pista-hidden{background:#f5f3ee;border:1px dashed var(--border);border-radius:10px;padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem;color:var(--muted);font-size:13px}
-.ad-input-row{display:flex;gap:8px;margin-bottom:.75rem}
-.ad-input{flex:1;font-family:DM Sans,sans-serif;font-size:13.5px;padding:.55rem .9rem;border-radius:10px;border:1.5px solid var(--border);background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
-.ad-input:focus{border-color:var(--gold)}
-.ad-btn{background:var(--gold);color:#fff;border:none;border-radius:10px;padding:0 1.1rem;font-size:13px;cursor:pointer;font-family:DM Sans,sans-serif;font-weight:500;white-space:nowrap}
-.ad-btn-hint{background:none;border:1.5px solid var(--border);border-radius:10px;padding:.5rem .9rem;font-size:12.5px;cursor:pointer;color:var(--muted);font-family:DM Sans,sans-serif;white-space:nowrap;transition:all .15s}
-.ad-btn-hint:hover{border-color:var(--gold);color:var(--ink)}
-.ad-result{border-radius:12px;padding:1rem 1.2rem;font-size:14px;margin-bottom:.75rem;display:none;animation:fadeIn .2s}
-.ad-result.on{display:block}
-.ad-result.ok{background:#e8f5e9;border:1px solid #4caf50;color:#2e7d32}
-.ad-result.fail{background:#fdecea;border:1px solid #e53935;color:#b71c1c}
-.ad-score{font-size:12px;color:var(--muted);text-align:center;margin-bottom:1rem}
-.ad-next{background:var(--gold);color:#fff;border:none;border-radius:10px;padding:.6rem 1.4rem;font-size:13px;cursor:pointer;font-family:DM Sans,sans-serif;font-weight:500;display:none;margin:0 auto;animation:fadeIn .2s}
-.ad-next.on{display:block}
-/* PUZZLE */
-.pz-wrap{max-width:680px;margin:0 auto}
-.pz-titulo{font-family:Cormorant Garamond,serif;font-size:22px;color:var(--ink);text-align:center;margin-bottom:.3rem;min-height:1.8em}
-.pz-subtitle{font-size:12px;color:var(--muted);text-align:center;margin-bottom:1.5rem}
-.pz-slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:1.5rem;min-height:52px;padding:.5rem;border:2px dashed var(--border);border-radius:12px;align-items:center}
-.pz-slot{background:#fff;border:1.5px solid var(--gold);border-radius:8px;padding:.4rem .85rem;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s;user-select:none}
-.pz-slot:hover{background:#fff8e8;transform:scale(1.04)}
-.pz-pieces{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;margin-bottom:1.25rem}
-.pz-piece{background:var(--cream);border:1.5px solid var(--border);border-radius:8px;padding:.4rem .85rem;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s;user-select:none}
-.pz-piece:hover{border-color:var(--gold);background:#fffdf5;transform:scale(1.04)}
-.pz-piece.used{opacity:.3;pointer-events:none}
-.pz-piece.selected{border-color:var(--gold);background:#fff8e8;box-shadow:0 0 0 2px rgba(184,134,11,.3)}
-.pz-check{background:var(--gold);color:#fff;border:none;border-radius:10px;padding:.6rem 1.6rem;font-size:13.5px;cursor:pointer;font-family:DM Sans,sans-serif;font-weight:500;display:block;margin:.5rem auto;transition:opacity .15s}
-.pz-check:hover{opacity:.85}
-.pz-result{border-radius:12px;padding:.9rem 1.1rem;font-size:13.5px;margin-bottom:1rem;display:none;text-align:center;animation:fadeIn .2s}
-.pz-result.on{display:block}
-.pz-result.ok{background:#e8f5e9;border:1px solid #4caf50;color:#2e7d32}
-.pz-result.fail{background:#fdecea;border:1px solid #e53935;color:#b71c1c}
-.pz-explain{background:#f5f3ee;border-radius:10px;padding:1rem 1.2rem;display:none;margin-bottom:1rem;animation:fadeIn .2s}
-.pz-explain.on{display:block}
-.pz-explain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:.75rem}
-.pz-part{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem}
-.pz-part-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
-.pz-part-val{font-size:13px;font-weight:500;color:var(--gold)}
-.pz-part-exp{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
-.pz-next{background:var(--gold);color:#fff;border:none;border-radius:10px;padding:.6rem 1.4rem;font-size:13px;cursor:pointer;font-family:DM Sans,sans-serif;font-weight:500;display:none;margin:.5rem auto;animation:fadeIn .2s}
-.pz-next.on{display:block}
-.pz-score{text-align:center;font-size:12px;color:var(--muted);margin-bottom:1.25rem}
-.pz-score strong{color:var(--gold);font-size:15px}
-/* NOMBRES */
-.nom-intro{font-size:14px;color:var(--muted);line-height:1.72;margin-bottom:1.5rem;background:#fff;border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem}
-.nom-section{margin-bottom:2rem}
-.nom-section-title{font-family:Cormorant Garamond,serif;font-size:20px;font-weight:600;color:var(--ink);margin-bottom:.3rem}
-.nom-section-sub{font-size:13px;color:var(--muted);margin-bottom:1rem}
-.nom-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
-.nom-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.nom-card-head{padding:.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
-.nom-badge{background:var(--gold);color:#fff;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;flex-shrink:0;font-family:DM Sans,sans-serif}
-.nom-card-title{font-size:14px;font-weight:500;color:var(--ink)}
-.nom-card-body{padding:.75rem 1rem}
-.nom-card-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:.5rem}
-.nom-card-example{font-size:12px;color:var(--gold);font-style:italic}
-.nom-divider{height:1px;background:var(--border);margin:1.5rem 0}
-.nom-ejemplo-completo{background:#f5f3ee;border-radius:14px;padding:1.4rem 1.5rem;margin-bottom:1.5rem}
-.nom-ej-titulo{font-family:Cormorant Garamond,serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:.3rem}
-.nom-ej-sub{font-size:12px;color:var(--muted);margin-bottom:1rem}
-.nom-ej-partes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
-.nom-ej-parte{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem;min-width:120px}
-.nom-ej-parte-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:500;margin-bottom:3px}
-.nom-ej-parte-val{font-size:13px;font-weight:500;color:var(--ink)}
-.nom-ej-parte-exp{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
-.nom-ej-flecha{display:flex;align-items:center;color:var(--muted);font-size:18px;padding-top:1.2rem}
-.nom-tonos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.nom-tono{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.65rem .9rem}
-.nom-tono-key{font-size:13.5px;font-weight:500;color:var(--ink);margin-bottom:2px}
-.nom-tono-mood{font-size:12px;color:var(--muted);font-style:italic;line-height:1.5}
-.nom-tono-ej{font-size:11px;color:var(--gold);margin-top:3px}
-.nom-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
-.nom-cat{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem}
-.nom-cat-name{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px}
-.nom-cat-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
-.tip-box{background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.3);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:13.5px;color:var(--ink);line-height:1.65}
-.tip-box strong{color:var(--gold)}
-
-
-/* ===== MEJORAS DINÁMICAS 2026 ===== */
-body{transition:background .25s,color .25s}
-body.dark{--cream:#12100d;--ink:#f7efe2;--muted:#b8ad9a;--border:rgba(218,177,84,.28);--white:#1b1712;background:#0f0d0a;color:var(--ink)}
-body.dark header,body.dark .hero,body.dark .quick-card,body.dark .search-panel,body.dark .fav-drawer,body.dark .comp-card,body.dark .era-panel,body.dark .ec,body.dark .fc,body.dark .quiz-q,body.dark .chat-wrap,body.dark .chat-intro,body.dark .nom-card,body.dark .mapa-composer-card,body.dark .header-top,body.dark nav{background:#1b1712}
-body.dark .forma-panel,body.dark .comp-detail,body.dark .tl-detail,body.dark .mapa-placeholder,body.dark .nom-ejemplo-completo,body.dark .quiz-explain,body.dark .pz-explain{background:#17130f}
-body.dark .bub,body.dark .chip,body.dark .etag,body.dark .cd-obra,body.dark .cc,body.dark .fp-ej,body.dark .pz-piece{background:#211b14}
-body.dark .cin,body.dark .global-search{background:#211b14;color:var(--ink)}
-header{align-items:center;padding-top:.55rem;padding-bottom:.25rem;box-shadow:0 8px 24px rgba(60,45,15,.04)}
-.header-tools{margin-left:auto;display:flex;align-items:center;gap:8px;padding-bottom:.45rem;flex-wrap:wrap}
-.icon-btn{border:1px solid var(--border);background:var(--white);color:var(--ink);border-radius:999px;padding:.45rem .75rem;cursor:pointer;font-family:DM Sans,sans-serif;font-size:12px;transition:all .2s;white-space:nowrap}
-.icon-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
-.hero{background:linear-gradient(135deg,#fff 0%,#fff9eb 55%,#f4ead0 100%);border:1px solid var(--border);border-radius:24px;padding:2rem;margin-bottom:1.25rem;position:relative;overflow:hidden;box-shadow:0 20px 45px rgba(75,54,12,.08)}
-.hero:before{content:"";position:absolute;right:-70px;top:-80px;width:220px;height:220px;border-radius:50%;background:rgba(184,134,11,.11)}
-.hero-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-weight:600;margin-bottom:.4rem}
-.hero-title{font-family:Cormorant Garamond,serif;font-size:42px;line-height:1.05;font-weight:600;max-width:650px;margin-bottom:.7rem;color:var(--ink)}
-.hero-text{font-size:14.5px;color:var(--muted);line-height:1.75;max-width:680px;margin-bottom:1.2rem}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
-.hero-btn{border:1px solid var(--border);background:var(--white);color:var(--ink);border-radius:14px;padding:.72rem 1rem;font-family:DM Sans,sans-serif;font-size:13px;cursor:pointer;transition:all .2s;text-align:left}
-.hero-btn strong{display:block;font-size:13px;color:var(--ink)}
-.hero-btn span{font-size:11.5px;color:var(--muted)}
-.hero-btn:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 18px rgba(184,134,11,.12)}
-.tools-row{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:1rem;align-items:start}
-.global-search{width:100%;border:1.5px solid var(--border);border-radius:16px;padding:.8rem 1rem;font-family:DM Sans,sans-serif;font-size:14px;outline:none;background:#fff;transition:all .2s}
-.global-search:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,134,11,.08)}
-.search-panel{display:none;background:#fff;border:1px solid var(--border);border-radius:16px;padding:.8rem;margin:-.5rem 0 1rem;box-shadow:0 12px 30px rgba(75,54,12,.07)}
-.search-panel.on{display:block;animation:fadeIn .18s}
-.search-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem .85rem;border-radius:12px;cursor:pointer;transition:background .15s;border-bottom:1px dashed rgba(184,134,11,.15)}
-.search-item:last-child{border-bottom:none}
-.search-item:hover{background:#fff8e8}
-body.dark .search-item:hover{background:#261f16}
-.search-type{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold);font-weight:600;margin-bottom:2px}
-.search-title{font-size:14px;font-weight:500;color:var(--ink)}
-.search-desc{font-size:12px;color:var(--muted);line-height:1.45}
-.save-btn{border:1px solid var(--border);background:var(--cream);color:var(--muted);border-radius:999px;padding:4px 10px;font-size:11px;font-family:DM Sans,sans-serif;cursor:pointer;white-space:nowrap;transition:all .15s}
-.save-btn:hover,.save-btn.saved{background:var(--gold);border-color:var(--gold);color:white}
-.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:1.25rem}
-.quick-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1rem;cursor:pointer;transition:all .2s;min-height:100px;position:relative;overflow:hidden}
-.quick-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 24px rgba(184,134,11,.1)}
-.quick-icon{font-size:20px;color:var(--gold);margin-bottom:.45rem}.quick-title{font-family:Cormorant Garamond,serif;font-size:19px;font-weight:600;color:var(--ink)}.quick-text{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:.2rem}
-.fav-drawer{display:none;position:fixed;right:18px;top:76px;width:min(360px,calc(100vw - 36px));max-height:72vh;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14);z-index:500;padding:1rem}
-.fav-drawer.on{display:block;animation:fadeIn .18s}.fav-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}.fav-title{font-family:Cormorant Garamond,serif;font-size:20px;font-weight:600}.fav-empty{font-size:13px;color:var(--muted);line-height:1.6;padding:.7rem}.fav-item{border:1px solid var(--border);border-radius:12px;padding:.75rem;margin-bottom:7px}.fav-item-title{font-size:13.5px;font-weight:500}.fav-item-type{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:2px}.fav-item-row{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.reveal{opacity:0;transform:translateY(10px);animation:rise .35s forwards}@keyframes rise{to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){
-  /* Header */
-  .header-top{
-    padding:.6rem 1rem;
-    flex-wrap:wrap;
-    gap:.4rem;
-  }
-  .logo-wrap{flex:1;min-width:0}
-  .logo{font-size:24px}
-  .logo-slogan{font-size:13px;max-width:100%}
-  .header-tools{
-    display:flex;
-    gap:6px;
-    width:100%;
-    order:3;
-  }
-  .icon-btn{
-    flex:1;
-    text-align:center;
-    font-size:11.5px;
-    padding:.4rem .5rem;
-  }
-  /* Nav */
-  nav{
-    padding:0 .5rem;
-    -webkit-overflow-scrolling:touch;
-  }
-  .nb{
-    font-size:12px;
-    padding:.55rem .7rem .75rem;
-  }
-  /* Main content */
-  main{padding:1rem .85rem 2rem}
-  /* Timeline horizontal → vertical en móvil */
-  .horizontal-timeline{
-    grid-template-columns:1fr!important;
-    overflow-x:visible;
-    gap:8px;
-  }
-  .horizontal-timeline:before{display:none}
-  .h-era{min-height:auto}
-  .era-detail-grid{grid-template-columns:1fr!important}
-  .timeline-hero{flex-direction:column;align-items:flex-start;padding:1rem}
-  .timeline-hero h2{font-size:22px}
-  /* Eras grid */
-  .era-grid{grid-template-columns:repeat(2,1fr)}
-  /* Comp cards */
-  .comp-grid{grid-template-columns:1fr}
-  .era-mini-composers{grid-template-columns:1fr}
-  /* Formas */
-  .forma-grid{grid-template-columns:repeat(2,1fr)}
-  /* Quiz */
-  .quiz-options{grid-template-columns:1fr}
-  /* Juegos tabs */
-  .juegos-tabs{gap:6px}
-  .jtab{font-size:12px;padding:.5rem .85rem}
-  /* Mapa */
-  .region-grid{grid-template-columns:1fr}
-  .mapa-wrap{flex-direction:column}
-  /* Nombres */
-  .nom-cards{grid-template-columns:1fr}
-  .nom-tonos{grid-template-columns:1fr}
-  /* Music modal */
-  .music-box{max-height:90vh;border-radius:14px}
+.page-heading { margin-bottom:26px; }
+.timeline-hero { display:flex; align-items:end; justify-content:space-between; gap:1.5rem; margin-bottom:24px; }
+.timeline-hero p, .nom-intro { max-width:68ch; color:var(--muted); line-height:1.65; margin-top:12px; }
+.section-kicker, .lbl, .juegos-kicker, .fp-movs-label, .fp-ej-label, .cd-obras-label,
+.quiz-q-num, .nom-ej-parte-label, .pz-part-label, .comp-era-label {
+  color:var(--muted); font:500 11px/1.5 var(--mono); letter-spacing:.095em;
+  text-transform:uppercase; margin-bottom:.55rem;
+}
+.hero-btn, .save-btn, .cfbtn, .jtab, .chip, .ad-btn-hint, .music-close,
+.pz-piece, .pz-slot, .quiz-opt {
+  color:var(--ink); background:transparent; border:1px solid var(--border);
+  border-radius:0; padding:.5rem .8rem; font-size:13px; line-height:1.4;
+}
+.hero-btn { text-align:left; flex:none; }
+.hero-btn span, .hero-btn strong { display:block; }
+.hero-btn span { color:var(--muted); font-size:12px; }
+.hero-btn:hover, .save-btn:hover, .chip:hover, .ad-btn-hint:hover,
+.pz-piece:hover:enabled, .pz-slot:hover:enabled, .quiz-opt:hover:enabled { border-color:var(--ink); }
+.cc-link.yt, .fp-ej-link.yt, .music-r-link, .music-yt-open {
+  display:inline-flex; align-items:center; justify-content:center; color:var(--ink);
+  background:transparent; border:1px solid var(--ink); border-radius:0;
+  padding:.4rem .72rem; font:500 12px/1.4 var(--sans); text-decoration:none;
+}
+:is(.cc-link.yt, .fp-ej-link.yt, .music-r-link, .music-yt-open):is(:hover, :focus-visible),
+.pz-check, .pz-next, .ad-btn, .ad-next, .sbtn, .quiz-next, .quiz-restart {
+  background:var(--ink); color:var(--paper); border:1px solid var(--ink);
+}
+.forma-panel, .comp-detail, .region-detail, .nom-ejemplo-completo,
+.quiz-q, .ad-wrap, .pz-wrap {
+  background:var(--inset-paper); border-top:2px solid var(--ink);
+  padding:clamp(18px,3vw,40px); overflow-wrap:break-word;
+}
+.fp-title, .cd-name, .region-detail-head h3, .nom-ej-titulo {
+  font:600 clamp(30px,3.5vw,49px)/1.05 var(--display); letter-spacing:-.035em;
+}
+.fp-desc, .cd-bio {
+  font:400 clamp(16px,1.25vw,19px)/1.6 var(--sans); max-width:76ch; margin:14px 0 25px;
+}
+.comp-name, .fc-name, .region-card strong, .cc-name, .mapa-cc-name,
+.nom-card-title, .nom-cat-name, .nom-tono-key, .fp-ej-title, .music-r-title {
+  font:700 clamp(18px,1.6vw,24px)/1.1 var(--display); letter-spacing:-.02em;
+}
+.cc-years, .comp-life, .cd-sub, .mapa-cc-life, .region-card em, .nom-ej-sub {
+  font:12px/1.55 var(--mono); color:var(--muted);
+}
+.fc-sub, .region-card small, .comp-tagline, .region-composer p,
+.fp-ej-desc, .cd-obra span, .nom-card-desc, .nom-cat-desc, .nom-section-sub, .nom-ej-parte-exp,
+.nom-tono-mood, .pz-part-exp, .music-r-meta {
+  font:14px/1.55 var(--sans); color:var(--muted);
 }
 
+/* Índices de épocas, regiones y compositores */
+.region-grid, .comp-grid {
+  display:grid; gap:0; margin-bottom:24px; border-top:1px solid var(--ink); border-left:1px solid var(--border);
+}
+.region-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+.comp-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.region-card, .comp-card, .fc {
+  display:block; min-width:0; padding:15px 12px 19px; text-align:left; cursor:pointer;
+  border:0; border-right:1px solid var(--border); border-bottom:1px solid var(--border); border-radius:0; background:transparent; color:var(--ink);
+}
+.region-card.active, :is(.comp-card, .fc).on {
+  background:var(--inset-paper); border-bottom:3px solid var(--cadmium); padding-bottom:17px;
+}
+:is(.region-card, .comp-card, .fc):is(:hover, :focus-visible, .active, .on)
+:is(strong, .comp-name, .fc-name) {
+  text-decoration:underline; text-decoration-color:var(--cadmium); text-underline-offset:.17em;
+}
+.region-card { align-content:start; }
+.region-line, .comp-era-dot { display:inline-block; width:20px; height:3px; vertical-align:middle; }
+.region-line { background:var(--muted); }
+.comp-era-dot { background:var(--muted) !important; /* El marcado conserva los colores históricos del catálogo. */ }
+.active .region-line, .on .comp-era-dot { background:var(--cadmium) !important; }
+.comp-era-dot { width:14px; margin-right:7px; }
+.region-card strong, .region-card small { display:block; }
+.region-line { margin-bottom:11px; }
+.comp-life { margin:5px 0 9px; }
+.region-card small { font-size:13px; }
+.region-card small, .region-card em { margin-top:5px; display:block; }
+.comp-filter, .juegos-tabs { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:22px; }
+.comp-filter .cfbtn, .juegos-tabs .jtab { border-color:transparent; }
+.cfbtn.on, .jtab.on { background:var(--cadmium); color:var(--carbon); }
+.cfbtn:hover, .jtab:hover { text-decoration:underline; text-underline-offset:4px; }
+.comp-card { padding:18px 16px 24px; }
+.comp-name { font-size:clamp(25px,2.3vw,33px); }
+.region-detail-head, .quiz-header, .fp-ej {
+  display:flex; align-items:start; justify-content:space-between; gap:1rem;
+}
+.cd-obra, .region-composer, .fp-ej {
+  border-top:1px solid var(--border); padding:10px 0;
+}
+.region-composers { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); gap:12px 22px; }
+.region-composer p { margin-top:7px; }
+.region-detail-head { margin-bottom:16px; }
+.region-detail-head span { color:var(--muted); font:12px var(--mono); white-space:nowrap; }
+.cd-obras { margin:10px 0 20px; }
+.cd-obra strong { display:block; font:600 21px/1.25 var(--display); }
 
+/* Formas musicales y lectura de títulos */
+#t-formas.on { display:grid; grid-template-columns:minmax(155px,1fr) minmax(0,3fr); align-items:start; gap:0; }
+#t-formas .page-heading { grid-column:1/-1; }
+.forma-grid { border-top:1px solid var(--ink); border-left:1px solid var(--border); }
+.fc, .fc.on { padding:12px; }
+.fc-sub { margin-top:3px; }
+.fp-movs { list-style:none; margin:0 0 18px; }
+.fp-movs li { display:flex; gap:12px; border-top:1px solid var(--border); padding:9px 0; font-size:14px; line-height:1.6; }
+.fp-movs li::before { content:attr(data-n); min-width:2ch; color:var(--muted); font:14px var(--mono); }
+.fp-example, .cd-curiosidad, .tip-box { border-left:2px solid var(--cadmium); padding:4px 0 4px 16px; margin:16px 0; line-height:1.65; }
+.tempo-table { width:100%; border-collapse:collapse; font-size:13px; }
+.tempo-table td { padding:8px 5px; border-top:1px solid var(--border); }
+.fp-ej-label { margin-top:22px; }
+.fp-ej { align-items:center; flex-wrap:wrap; }
+.fp-ej-info { flex:1 1 210px; }
+.nom-intro { font:400 clamp(17px,1.55vw,22px)/1.5 var(--sans); color:var(--ink); margin-bottom:32px; }
+.nom-section-title { font:600 clamp(25px,2.7vw,38px)/1.12 var(--display); letter-spacing:-.025em; }
+.nom-section-sub { margin:6px 0 16px; }
+.nom-divider { border-top:1px solid var(--ink); margin:32px 0; }
+.nom-cards, .nom-cat-grid, .nom-tonos, .pz-explain-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:12px 25px;
+}
+.nom-card, .nom-cat, .nom-tono, .pz-part { border-top:1px solid var(--border); padding:12px 0; }
+.nom-card-head { margin-bottom:7px; }
+.nom-badge, .nom-card-example, .nom-tono-ej { display:block; font-size:12px; color:var(--muted); margin:4px 0; }
+.nom-badge { font-family:var(--mono); }
+.nom-ej-partes { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+.nom-ej-parte { flex:1 1 120px; border-top:1px solid var(--border); padding-top:8px; }
+.nom-ej-parte-val, .nom-tono-key, .pz-part-val, .tempo-table td:last-child { font:15px/1.45 var(--mono); }
+.nom-ej-flecha { align-self:center; color:var(--muted); }
 
-/* ===== REDISEÑO LIMPIO: MENÚ ÚNICO, TIMELINE HORIZONTAL Y MAPA MUSICAL ===== */
-.quick-grid{display:none}
-.hero{padding:1.45rem 1.65rem;border-radius:22px;margin-bottom:1rem}
-.hero-title{font-size:34px;max-width:760px}
-.hero-text{margin-bottom:1rem}
-.hero-actions.compact{gap:8px}
-.hero-btn.primary{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.hero-btn.primary strong,.hero-btn.primary span{color:var(--cream)}
-.section-kicker{font-size:10.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--gold);font-weight:700;margin-bottom:.25rem}
-.timeline-hero{background:linear-gradient(135deg,var(--white),rgba(184,134,11,.08));border:1px solid var(--border);border-radius:20px;padding:1.25rem 1.35rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.timeline-hero h2{font-family:Cormorant Garamond,serif;font-size:30px;line-height:1.05;color:var(--ink);margin:0 0 .35rem}
-.timeline-hero p{font-size:13.5px;color:var(--muted);line-height:1.65;max-width:680px}
-.horizontal-timeline{position:relative;display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding:.75rem 0 1.1rem;margin-bottom:1rem}
-.horizontal-timeline:before{content:"";position:absolute;left:30px;right:30px;top:34px;height:2px;background:linear-gradient(90deg,rgba(184,134,11,.15),rgba(184,134,11,.55),rgba(184,134,11,.15));z-index:0}
-.h-era{position:relative;z-index:1;text-align:left;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:1rem .9rem .9rem;min-height:150px;cursor:pointer;font-family:DM Sans,sans-serif;transition:all .2s;box-shadow:0 8px 22px rgba(70,50,12,.04)}
-.h-era:hover,.h-era.active{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 15px 28px rgba(184,134,11,.12)}
-.h-era-dot{display:block;width:18px;height:18px;border:4px solid var(--white);border-radius:50%;box-shadow:0 0 0 1px var(--border);margin-bottom:.65rem}
-.h-era-name{display:block;font-family:Cormorant Garamond,serif;font-size:20px;font-weight:600;color:var(--ink);line-height:1.08;margin-bottom:.2rem}
-.h-era-years{display:inline-block;font-size:11px;color:var(--gold);font-weight:600;margin-bottom:.55rem}
-.h-era-fact{display:block;font-size:12px;color:var(--muted);line-height:1.45}
-.era-detail-stack{display:grid;gap:12px}
-.era-detail-card{display:none;background:var(--white);border:1px solid var(--border);border-radius:20px;padding:1.35rem;box-shadow:0 14px 34px rgba(60,45,15,.06);animation:fadeIn .18s}
-.era-detail-card.on{display:block}
-.era-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.8rem}
-.era-detail-head h3{font-family:Cormorant Garamond,serif;font-size:28px;line-height:1.1;color:var(--ink)}
-.era-detail-desc{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:1rem}
-.era-detail-grid{display:grid;grid-template-columns:minmax(190px,.75fr) 1.35fr;gap:1rem}
-.era-mini-composers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
-.era-mini-card{background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:.85rem}
-.era-mini-card p{font-size:11.8px;color:var(--muted);line-height:1.55;margin-top:.45rem;font-style:italic}
-.mapa-redesign{display:block}
-.region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:1rem}
-.region-card{--accent:var(--gold);position:relative;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:1rem;text-align:left;cursor:pointer;font-family:DM Sans,sans-serif;min-height:130px;transition:all .2s;overflow:hidden}
-.region-card:hover,.region-card.active{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 14px 28px rgba(60,45,15,.08)}
-.region-card.active{background:linear-gradient(135deg,var(--white),rgba(184,134,11,.08))}
-.region-line{display:block;width:36px;height:4px;border-radius:999px;background:var(--accent);margin-bottom:.75rem}
-.region-card strong{display:block;font-family:Cormorant Garamond,serif;font-size:21px;color:var(--ink);line-height:1.1;margin-bottom:.25rem}
-.region-card small{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:.6rem}
-.region-card em{font-size:11px;color:var(--accent);font-style:normal;font-weight:600}
-.region-detail{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:1.25rem;box-shadow:0 14px 34px rgba(60,45,15,.06)}
-.region-detail-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;border-left:4px solid var(--accent);padding-left:1rem;margin-bottom:1rem}
-.region-detail-head h3{font-family:Cormorant Garamond,serif;font-size:25px;color:var(--ink);line-height:1.1}
-.region-detail-head span{font-size:11px;color:var(--accent);font-weight:700;background:var(--cream);border:1px solid var(--border);border-radius:999px;padding:.35rem .65rem;white-space:nowrap}
-.region-composers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
-.region-composer{background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:.9rem}
-.region-composer p{font-size:12.3px;color:var(--muted);line-height:1.55;margin-top:.25rem}
-body.dark .h-era,body.dark .era-detail-card,body.dark .timeline-hero,body.dark .region-card,body.dark .region-detail{background:#1b1712}
-body.dark .era-mini-card,body.dark .region-composer,body.dark .region-detail-head span{background:#211b14}
-@media(max-width:900px){.horizontal-timeline{grid-template-columns:repeat(7,170px)}.era-detail-grid{grid-template-columns:1fr}.timeline-hero{flex-direction:column;align-items:flex-start}.hero-title{font-size:30px}}
+/* Juegos y estados de respuesta */
+.juego-panel { max-width:820px; margin:24px auto; }
+.quiz-header { align-items:baseline; flex-wrap:wrap; }
+.quiz-progress { height:3px; margin:12px 0 22px; background:var(--border); }
+.quiz-bar { height:100%; background:var(--cadmium); }
+.quiz-score, .ad-score, .pz-score { color:var(--muted); font:12px/1.6 var(--mono); }
+.ad-score, .pz-score, .quiz-final, .pz-result { text-align:center; margin-bottom:16px; }
+.quiz-q-text { font:600 clamp(24px,2.8vw,36px)/1.15 var(--display); margin-bottom:18px; }
+.quiz-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.quiz-opt { text-align:left; padding:12px 15px; }
+.quiz-explain, .pz-explain, .ad-result, .pz-result { padding:15px 0; margin-top:14px; border-top:1px solid var(--border); font-size:14px; line-height:1.6; }
+.quiz-opt.correct, .ad-result.ok, .pz-result.ok { border-color:var(--ink); color:var(--ink); }
+.quiz-opt.wrong, .ad-result.fail, .pz-result.fail { border-color:var(--ink); color:var(--ink); }
+.quiz-opt.correct::before { content:"✓ "; }
+.quiz-opt.wrong::before { content:"× "; }
+.quiz-opt.correct { border-left-color:var(--cadmium); }
+.quiz-opt.correct, .quiz-opt.wrong { border-left-width:4px; font-weight:600; }
+.quiz-next, .pz-check, .pz-next, .ad-next, .quiz-restart, .ad-btn, .sbtn {
+  border-radius:0; padding:.6rem 1rem; font:500 14px var(--sans);
+}
+.quiz-next, .quiz-restart { margin-top:16px; }
+.quiz-final-score { font:600 54px var(--display); }
+.ad-pistas { margin:16px 0; }
+.ad-pista, .ad-pista-hidden { display:flex; align-items:baseline; gap:12px; border-top:1px solid var(--border); padding:12px 0; font-size:14px; line-height:1.55; }
+.ad-pista-n, .ad-pista-hidden { color:var(--muted); }
+.ad-input-row, .cin-row { display:flex; gap:8px; margin:10px 0; }
+.ad-input, .cin, .music-apikey-box input, .global-search {
+  min-width:0; padding:.65rem .85rem; border:1px solid var(--border); border-radius:0; background:var(--paper); color:var(--ink);
+}
+.ad-input, .cin { flex:1; }
+.ad-next.on, .pz-next.on, .pz-check { display:block; margin:12px auto 0; }
+.pz-slots, .pz-pieces { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; align-items:center; margin:14px 0; }
+.pz-slots { min-height:58px; padding:10px; border-block:1px solid var(--border); background:var(--paper); }
+.pz-slot { border-color:var(--ink); }
+.pz-piece.used { opacity:.4; }
+.pz-part-label { margin:0; }
 
+.juego-panel button:disabled, .sbtn:disabled { cursor:default; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
 
-/* MUSIC API MODAL */
-.music-modal{position:fixed;inset:0;background:rgba(26,23,16,.45);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem}
-.music-modal.on{display:flex}
-.music-box{background:#fff;border:1px solid var(--border);border-radius:18px;max-width:680px;width:100%;max-height:82vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.22)}
-.music-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);background:#fffdf5;position:sticky;top:0;z-index:1}
-.music-title{font-family:Cormorant Garamond,serif;font-size:22px;font-weight:600;color:var(--ink);line-height:1.2}
-.music-sub{font-size:12px;color:var(--muted);margin-top:3px}
-.music-close{background:#fff;border:1px solid var(--border);border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:18px;color:var(--muted)}
-.music-body{padding:1rem 1.2rem}
-.music-result{background:#faf8f3;border:1px solid var(--border);border-radius:12px;padding:.75rem;margin-bottom:.6rem;display:flex;gap:.75rem;align-items:center;transition:border-color .15s}
-.music-result:hover{border-color:#ff0000}
-.music-cover{width:90px;height:56px;border-radius:8px;object-fit:cover;background:#f0ece4;flex-shrink:0}
-.music-r-title{font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.3}
-.music-r-meta{font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
-.music-r-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;background:#ff0000;color:#fff;text-decoration:none;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:500}
-.music-empty{background:#f5f3ee;border-radius:12px;padding:1.2rem;font-size:13px;color:var(--muted);line-height:1.7;text-align:center}
-.music-apikey-box{background:#fffdf5;border:1.5px dashed var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:13px;color:var(--muted);line-height:1.6}
-.music-apikey-box input{width:100%;border:1px solid var(--border);border-radius:8px;padding:.45rem .8rem;font-size:13px;font-family:DM Sans,sans-serif;outline:none;margin-top:.5rem;color:var(--ink);background:#fff}
-.music-apikey-box input:focus{border-color:#ff0000}
-.music-loading{text-align:center;padding:2rem;color:var(--muted);font-size:13px}
-.music-yt-open{display:inline-flex;align-items:center;gap:6px;margin-top:.75rem;background:#ff0000;color:#fff;text-decoration:none;border-radius:20px;padding:6px 16px;font-size:12.5px;font-weight:500;border:none;cursor:pointer}
-@media(max-width:680px){.music-box{max-height:88vh}}
+/* Consulta y búsqueda de grabaciones */
+.chat-details { max-width:820px; }
+.chat-intro { display:flex; gap:12px; margin:10px 0 18px; color:var(--muted); line-height:1.6; }
+.chat-intro-icon { color:var(--ink); }
+.chat-wrap { display:flex; flex-direction:column; height:480px; padding:14px; background:var(--inset-paper); border-top:2px solid var(--ink); }
+.chips { display:flex; flex-wrap:wrap; gap:5px; }
+.msgs { flex:1; overflow:auto; margin:12px 0; }
+.msg { display:flex; gap:9px; margin:12px 0; align-items:baseline; }
+.msg.u { flex-direction:row-reverse; }
+.av { color:var(--muted); font:14px var(--mono); }
+.bub { max-width:85%; padding:6px 10px; border-left:1px solid var(--border); font-size:14px; line-height:1.65; overflow-wrap:anywhere; }
+.msg.u .bub { background:var(--paper); }
+.typing-dot { animation:typing 1s ease-in-out infinite alternate; }
+@keyframes typing { from { opacity:.35; } to { opacity:1; } }
+.api-note { font:12px var(--mono); color:var(--muted); margin-top:10px; }
+.music-modal { display:none; position:fixed; inset:0; z-index:500; place-items:center; padding:16px; background:rgb(20 18 14 / .56); }
+.music-modal.on { display:grid; }
+.music-box { width:min(100%,680px); max-height:85vh; overflow:auto; background:var(--paper); border:1px solid var(--border); border-top:3px solid var(--ink); }
+.music-head { display:flex; align-items:start; justify-content:space-between; gap:12px; padding:16px 20px; position:sticky; top:0; background:var(--paper); border-bottom:1px solid var(--border); }
+.music-title { font:600 clamp(22px,2.4vw,32px)/1.12 var(--display); }
+.music-sub { margin-top:5px; font-size:12px; color:var(--muted); }
+.music-body { padding:16px 20px; }
+.music-result { display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--border); }
+.music-cover { width:clamp(65px,17vw,105px); aspect-ratio:16/10; object-fit:cover; background:var(--inset-paper); }
+.music-r-link { margin-top:6px; }
+.music-apikey-box, .music-empty, .music-loading { background:var(--inset-paper); padding:16px; font-size:14px; line-height:1.65; }
+.music-apikey-box input { width:100%; margin-top:8px; }
 
+@media (max-width:900px) {
+  .comp-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:680px) {
+  .timeline-hero { align-items:start; flex-direction:column; gap:14px; }
+  .hero-btn span { display:inline; margin-left:8px; }
+  .hero-btn strong { display:inline; }
+  .region-grid, .forma-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; }
+  .nom-ej-flecha { display:none; }
+  #t-formas.on { display:block; }
+  .forma-grid { margin-bottom:20px; }
+  .comp-grid, .quiz-options { grid-template-columns:1fr; }
+  .nom-ej-parte { flex-basis:42%; }
+  .quiz-q, .ad-wrap, .pz-wrap { padding:16px; }
+  .region-detail-head { flex-wrap:wrap; }
+}
 </style>
+<link rel="stylesheet" href="fermata.css">
 </head>
 <body>
-<header>
-  <div class="header-top">
-    <div class="logo-wrap">
-      <div class="logo">Fermata <em>𝄐</em></div>
-      <div class="logo-slogan">Entiende la música clásica sin sentir que estás leyendo una enciclopedia.</div>
-    </div>
-    <div class="header-tools">
-      <button class="icon-btn" onclick="toggleTheme()">☾ Modo oscuro</button>
-      <button class="icon-btn" onclick="randomDiscovery()">🎲 Obra sorpresa</button>
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="wordmark" href="#escucha" aria-label="Fermata, sala de escucha"><i class="fermata-mark" aria-hidden="true"></i>Fermata</a>
+    <span class="mast-sub">Guía de música clásica</span>
+    <div class="mast-tools">
+      <select id="language-select" aria-label="Idioma" title="Idioma">
+        <option value="es" lang="es" aria-label="Español">ES</option><option value="en" lang="en" aria-label="English">EN</option>
+      </select>
+      <button class="utility" onclick="openLibrary()"><span class="bookmark-icon" aria-hidden="true"></span>Mi colección <span id="fav-count">0</span></button>
+      <button id="theme-switch" class="utility mode" onclick="toggleTheme()" aria-label="Activar modo oscuro" title="Activar modo oscuro">◐</button>
     </div>
   </div>
-
-  <nav>
-    <button class="nb on" onclick="showTab('eras',this)">Eras musicales</button>
-    <button class="nb" onclick="showTab('formas',this)">Formas musicales</button>
-    <button class="nb" onclick="showTab('compositores',this)">Compositores</button>
-    <button class="nb" onclick="showTab('nombres',this)">&#191;C&#243;mo leer una obra?</button>
-    <button class="nb" onclick="showTab('mapa',this)">Mapa musical</button>
-    <button class="nb" onclick="showTab('juegos',this)">Juegos &#9733;</button>
-    <button class="nb" onclick="showTab('chat',this)">IA &#10022;</button>
+  <nav class="guide-nav" aria-label="Secciones de la guía">
+    <button class="nb on" data-tab="escucha" aria-current="page">Sala de escucha</button>
+    <button class="nb" data-tab="eras">Eras musicales</button>
+    <button class="nb" data-tab="formas">Formas musicales</button>
+    <button class="nb" data-tab="compositores">Compositores</button>
+    <button class="nb" data-tab="nombres">Leer una obra</button>
+    <button class="nb" data-tab="mapa">Mapa musical</button>
+    <button class="nb" data-tab="juegos">Juegos</button>
+    <button class="nb" data-tab="radio">Live Music</button>
   </nav>
+  <label class="mobile-nav">Explorar <select id="section-select" aria-label="Sección de la guía"></select></label>
 </header>
 <main>
+  <section class="tab on" id="t-escucha" aria-labelledby="guide-title">
+    <header class="guide-intro">
+      <h1 id="guide-title">Entiende la música clásica con palabras sencillas</h1>
+      <p>Cada día te proponemos una obra. Escucha un fragmento de 30 segundos con una pista para saber en qué fijarte. También puedes conocer a los compositores, recorrer las épocas y jugar a adivinar quién escribió cada pieza.</p>
+    </header>
+    <div class="feature">
+      <div class="feature-copy">
+        <div class="program-label"><span></span> Sala de escucha</div>
+        <section class="listening-sheet" aria-labelledby="work-title">
+          <p class="sheet-kicker"><span>Escucha guiada</span> · <span id="sheet-part">Primer movimiento</span></p>
+          <h2 id="work-title"><span id="sheet-name">Sinfonía</span> <em id="sheet-number">n.º 5</em></h2>
+          <p id="byline"><strong id="sheet-composer">Ludwig van Beethoven</strong> <span id="sheet-context">Viena, 1808</span> <span id="sheet-movement">Allegro con brio</span></p>
+          <div class="sheet-reading">
+            <p id="listening-note">Tres notas cortas y una larga. Después de una pausa, la orquesta repite el mismo ritmo un poco más grave.</p>
+            <aside class="listening-cue" aria-labelledby="cue-title">
+              <h3 id="cue-title">Qué escuchar</h3>
+              <p id="sheet-cue">Prueba a cantar «ta, ta, ta, taaa». Escucha cuánto dura la última nota antes de que empiece el siguiente grupo.</p>
+            </aside>
+          </div>
+        </section>
+        <div class="work-actions">
+          <button id="play-clip" class="play-clip"><i aria-hidden="true"></i><span>Escuchar fragmento</span></button>
+          <span id="time-display">0:00 / 0:30</span>
+          <button id="save-track" class="track-save" aria-label="Guardar obra en mi colección" aria-pressed="false" title="Guardar obra"><span class="bookmark-icon" aria-hidden="true"></span></button>
+        </div>
+        <div id="play-progress"><input id="seek" type="range" min="0" max="30" step=".1" value="0" aria-label="Posición en el fragmento"></div>
+        <span role="status" id="audio-status"></span>
+        <audio id="clip" preload="metadata"></audio>
+      </div>
+      <div class="art-column">
+        <div class="album-scene" aria-hidden="true">
+          <div class="vinyl"><div class="vinyl-label"></div></div>
+          <div class="sleeve">
+            <img id="portrait" src="assets/beethoven.jpg" alt="" width="720" height="866">
+            <div class="sleeve-imprint"><span>Fermata</span><span id="sleeve-number">F—01</span></div>
+            <div class="sleeve-type"><span id="cover-given">Ludwig van</span><strong id="cover-family">Beethoven</strong><small id="cover-work">Sinfonía n.º 5 · Op. 67</small></div>
+          </div>
+        </div>
+        <div class="record-caption"><span id="record-position">Disco 01 / 03</span><div><button id="previous-track" aria-label="Disco anterior">←</button><button id="next-track" aria-label="Disco siguiente">→</button></div></div>
+      </div>
+    </div>
+    <div class="program-head"><h2>En el programa</h2><button class="text-action" onclick="randomDiscovery()">Obra sorpresa <span aria-hidden="true">↗</span></button></div>
+    <div id="program-list" class="program-list"></div>
+    <div class="program-foot"><button id="artist-link" class="text-action"></button><button class="text-action" onclick="document.getElementById('credits').showModal()">Créditos de la selección</button></div>
+  </section>
 
-  <div class="search-panel" id="search-panel"></div>
 
-  <div class="tab on" id="t-eras">
+  <section class="tab" id="t-radio" aria-labelledby="radio-title">
+    <header class="guide-intro">
+      <h1 id="radio-title">Radio clásica en vivo</h1>
+      <p>Elige una estación y escucha su programación aquí mismo.</p>
+    </header>
+    <div class="radio-console" id="radio-console" hidden>
+      <div><strong id="station-name"></strong><p id="station-status" role="status"></p></div>
+      <audio id="station-audio" controls preload="none" aria-label="Reproductor de radio en vivo"></audio>
+    </div>
+    <ul class="radio-stations">
+      <li>
+        <button type="button" data-stream="https://stream.wqxr.org/wqxr" aria-controls="station-audio" aria-pressed="false">
+          <span class="station-origin">Estados Unidos · Inglés</span>
+          <span class="station-info"><strong>WQXR</strong><span>Escucha a la Filarmónica de Nueva York y a las voces del Metropolitan Opera.</span></span>
+          <span class="station-action">Escuchar <i aria-hidden="true">▶</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" data-stream="https://s2.mexside.net/8016/stream" aria-controls="station-audio" aria-pressed="false">
+          <span class="station-origin">México · Español</span>
+          <span class="station-info"><strong>Opus 94</strong><span>Conciertos desde el estudio del IMER y programas para descubrir a las compositoras.</span></span>
+          <span class="station-action">Escuchar <i aria-hidden="true">▶</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" data-stream="https://sa.mp3.icecast.magma.edge-access.net/sc_rad37" aria-controls="station-audio" aria-pressed="false">
+          <span class="station-origin">Argentina · Español</span>
+          <span class="station-info"><strong>Nacional Clásica</strong><span>Obras para piano y conciertos de orquesta en la radio pública argentina.</span></span>
+          <span class="station-action">Escuchar <i aria-hidden="true">▶</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" data-stream="https://dispatcher.rndfnk.com/crtve/rnerc/main/mp3/high" aria-controls="station-audio" aria-pressed="false">
+          <span class="station-origin">España · Español</span>
+          <span class="station-info"><strong>Radio Clásica</strong><span>Ópera, música de cámara y conciertos de la Orquesta Sinfónica RTVE.</span></span>
+          <span class="station-action">Escuchar <i aria-hidden="true">▶</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" data-stream="https://icecast.radiofrance.fr/francemusique-midfi.mp3?id=openapi" aria-controls="station-audio" aria-pressed="false">
+          <span class="station-origin">Francia · Francés</span>
+          <span class="station-info"><strong>France Musique</strong><span>Escucha conciertos de las orquestas y los coros de Radio France.</span></span>
+          <span class="station-action">Escuchar <i aria-hidden="true">▶</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" data-stream="https://media-ice.musicradio.com/ClassicFMMP3" aria-controls="station-audio" aria-pressed="false">
+          <span class="station-origin">Reino Unido · Inglés</span>
+          <span class="station-info"><strong>Classic FM</strong><span>Música de películas y obras clásicas que eligen los oyentes.</span></span>
+          <span class="station-action">Escuchar <i aria-hidden="true">▶</i></span>
+        </button>
+      </li>
+    </ul>
+  </section>
+  <div class="tab" id="t-eras">
     <div id="eras-timeline-content"></div>
   </div>
   <div class="tab" id="t-formas">
+    <h2 class="page-heading">Formas musicales</h2>
     <div class="forma-grid" id="fg"></div>
     <div class="forma-panel" id="fp"></div>
   </div>
   <div class="tab" id="t-compositores">
+    <h2 class="page-heading">Compositores</h2>
     <div class="comp-filter" id="cf"></div>
     <div class="comp-grid" id="cg"></div>
     <div class="comp-detail" id="cd"></div>
   </div>
   <div class="tab" id="t-nombres">
+    <h2 class="page-heading">Cómo leer una obra</h2>
     <div id="nombres-content"></div>
   </div>
   <div class="tab" id="t-mapa"><div id="mapa-content"></div></div>
@@ -562,12 +384,13 @@ body.dark .era-mini-card,body.dark .region-composer,body.dark .region-detail-hea
   <div class="tab" id="t-adivina"><div id="adivina-content"></div></div>
   <div class="tab" id="t-puzzle"><div id="puzzle-content"></div></div>
   <div class="tab" id="t-juegos">
+    <h2 class="page-heading">Juegos musicales</h2>
     <div class="juegos-header">
       <div class="juegos-kicker">Zona de práctica</div>
       <div class="juegos-tabs">
-        <button class="jtab on" onclick="showJuego('quiz',this)">🎯 Quiz</button>
-        <button class="jtab" onclick="showJuego('adivina',this)">🕵️ ¿Quién soy?</button>
-        <button class="jtab" onclick="showJuego('puzzle',this)">🧩 Puzzle de nombres</button>
+        <button class="jtab on" onclick="showJuego('quiz',this)">Quiz</button>
+        <button class="jtab" onclick="showJuego('adivina',this)">¿Quién soy?</button>
+        <button class="jtab" onclick="showJuego('puzzle',this)">Puzzle de nombres</button>
       </div>
     </div>
     <div class="juego-panel on" id="jp-quiz"><div id="quiz-content-j"></div></div>
@@ -575,6 +398,11 @@ body.dark .era-mini-card,body.dark .region-composer,body.dark .region-detail-hea
     <div class="juego-panel" id="jp-puzzle"><div id="puzzle-content-j"></div></div>
   </div>
   <div class="tab" id="t-chat">
+    <h2 class="page-heading">Consulta musical</h2>
+    <label class="search-label" for="global-search">Buscar en la guía</label>
+    <input type="search" class="global-search" id="global-search" placeholder="Obra, compositor o época" oninput="renderGlobalSearch(this.value)" onsearch="renderGlobalSearch(this.value)">
+    <div class="search-panel" id="search-panel"></div>
+    <details class="chat-details"><summary>Preguntar al asistente de IA</summary>
     <div class="chat-intro">
       <div class="chat-intro-icon">&#9833;</div>
       <div class="chat-intro-text">&#191;Tienes alguna duda que no encontraste en la gu&#237;a? Preg&#250;ntale directamente a la IA sobre cualquier tema de m&#250;sica cl&#225;sica.</div>
@@ -597,24 +425,24 @@ body.dark .era-mini-card,body.dark .region-composer,body.dark .region-detail-hea
         <button class="sbtn" id="sb" onclick="sendMsg()">Enviar &#8599;</button>
       </div>
     </div>
-    <p class="api-note">El chat usa la API de Anthropic. Requiere conexi&#243;n a internet y API key configurada.</p>
+    <p class="api-note">El chat usa la API de Anthropic. Requiere conexi&#243;n a internet y API key configurada.</p></details>
   </div>
 </main>
 <script>
 var ERAS = [
   { id:"medieval", name:"Medieval", years:"500-1400", c:"#6b5c8a",
-    desc:"Imagina que toda la m\xFAsica del mundo son monjes cantando en una iglesia oscura, sin instrumentos, todos en la misma melod\xEDa. Eso era el canto gregoriano. Con el tiempo alguien tuvo la idea de cantar dos melod\xEDas diferentes al mismo tiempo \u2014 y eso lo cambi\xF3 todo. Tambi\xE9n fue aqu\xED donde por primera vez aprendimos a \u201cescribir\u201d m\xFAsica en papel, aunque todav\xEDa de forma muy b\xE1sica, como garabatos musicales llamados neumas.",
+    desc:"Imagina que toda la música del mundo son monjes cantando en una iglesia oscura, sin instrumentos, todos en la misma melodía. Eso era el canto gregoriano. Con el tiempo alguien tuvo la idea de cantar dos melodías diferentes al mismo tiempo. También fue aquí donde por primera vez aprendimos a \u201cescribir\u201d música en papel, aunque todavía de forma muy básica, como garabatos musicales llamados neumas.",
     caract:["Monjes cantando en iglesias","Una sola melod\xEDa (sin armon\xEDas)","Poco a poco surgen 2 y 3 voces juntas","Primera forma de escribir m\xFAsica","Solo al servicio de la Iglesia"],
     comp:[
       { n:"Hildegard von Bingen", y:"1098-1179", note:"Monja alemana que compon\xEDa m\xFAsica como si fueran visiones divinas. Una de las primeras compositoras de la historia con nombre conocido.",
         yt:"https://www.youtube.com/results?search_query=Hildegard+von+Bingen+composer+classical+music", sp:"https://open.spotify.com/search/Hildegard%20von%20Bingen%20composer%20classical%20music" },
       { n:"P\xE9rotin", y:"c. 1160-1220", note:"Fue el primero en hacer que 3 y 4 voces cantaran juntas de forma organizada. En su \xE9poca eso era tan radical como el rock en los a\xF1os 50.",
         yt:"https://www.youtube.com/results?search_query=P%C3%A9rotin+composer+classical+music", sp:"https://open.spotify.com/search/P%C3%A9rotin%20composer%20classical%20music" },
-      { n:"Guillaume de Machaut", y:"c. 1300-1377", note:"El compositor m\xE1s importante de su siglo. Escribi\xF3 la primera misa completa hecha por una sola persona \u2014 antes, eso lo hac\xEDan grupos an\xF3nimos.",
+      { n:"Guillaume de Machaut", y:"c. 1300-1377", note:"El compositor más importante de su siglo. Escribió la primera misa completa hecha por una sola persona. Antes, eso lo hacían grupos anónimos.",
         yt:"https://www.youtube.com/results?search_query=Guillaume+de+Machaut+composer+classical+music", sp:"https://open.spotify.com/search/Guillaume%20de%20Machaut%20composer%20classical%20music" }
     ]},
   { id:"renac", name:"Renacimiento", years:"1400-1600", c:"#7a6040",
-    desc:"La m\xFAsica sali\xF3 de las iglesias y empez\xF3 a hablar de amor, de la naturaleza y de la vida diaria. Varias voces cantando juntas pero cada una con su propia melod\xEDa \u2014 era como un tejido sonoro. Y ocurri\xF3 algo enorme: en 1501 se imprim\xEDa el primer libro de m\xFAsica. Por primera vez cualquiera pod\xEDa comprar una canci\xF3n y tocarla en casa. La m\xFAsica dej\xF3 de ser solo para la Iglesia.",
+    desc:"La música salió de las iglesias y empezó a hablar de amor, de la naturaleza y de la vida diaria. Las voces cantaban juntas y cada una seguía su propia melodía. Y ocurrió algo enorme: en 1501 se imprimía el primer libro de música. Por primera vez cualquiera podía comprar una canción y tocarla en casa. La música dejó de ser solo para la Iglesia.",
     caract:["La m\xFAsica habla de amor y vida cotidiana","Varias voces con melodias distintas","Nacen los primeros instrumentos solistas","Se imprime m\xFAsica por primera vez (1501)","Ya no es solo para la Iglesia"],
     comp:[
       { n:"Josquin des Prez", y:"c. 1450-1521", note:"El mejor compositor de su \xE9poca, sin discusi\xF3n. Hasta Mart\xEDn Lutero dij\xF3 que era \u201cel se\xF1or de las notas\u201d. Hac\xEDa que la m\xFAsica sonara a emoci\xF3n pura.",
@@ -625,14 +453,14 @@ var ERAS = [
         yt:"https://www.youtube.com/results?search_query=Thomas+Tallis+composer+classical+music", sp:"https://open.spotify.com/search/Thomas%20Tallis%20composer%20classical%20music" }
     ]},
   { id:"barroco", name:"Barroco", years:"1600-1750", c:"#1a6b5c",
-    desc:"Piensa en una pel\xEDcula de \xE9poca con drama al m\xE1ximo, vestuarios exagerados y emociones desbordadas \u2014 as\xED suena el Barroco. Aqu\xED naci\xF3 la \xF3pera (s\xED, en este per\xEDodo). La m\xFAsica se llen\xF3 de adornos y los compositores compet\xEDan por qui\xE9n hac\xEDa algo m\xE1s elaborado. Bach era tan preciso que parec\xEDa un matem\xE1tico con notas. Vivaldi tan productivo que compuso m\xE1s de 500 conciertos.",
+    desc:"Piensa en una película de época con drama al máximo, vestuarios exagerados y emociones desbordadas. Así suena el Barroco. Aquí nació la ópera (sí, en este período). La música se llenó de adornos y los compositores competían por quién hacía algo más elaborado. Bach era tan preciso que parecía un matemático con notas. Vivaldi tan productivo que compuso más de 500 conciertos.",
     caract:["Nace la \xF3pera (el teatro musical)","M\xFAsica llena de adornos y drama","Bach lleva la complejidad al l\xEDmite","Vivaldi inventa el concierto para solista","Grandes contrastes: suave vs. fuerte"],
     comp:[
       { n:"Johann Sebastian Bach", y:"1685-1750", note:"El arquitecto de la m\xFAsica. Sus composiciones son tan perfectas que los matem\xE1ticos las estudian. Muri\xF3 casi olvidado y 80 a\xF1os despu\xE9s el mundo se dio cuenta de lo que hab\xEDa perdido.",
         yt:"https://www.youtube.com/results?search_query=Johann+Sebastian+Bach+composer+classical+music", sp:"https://open.spotify.com/search/Johann%20Sebastian%20Bach%20composer%20classical%20music" },
       { n:"George Frideric Handel", y:"1685-1759", note:"El rey del espect\xE1culo de su \xE9poca. Su Mes\xEDas (ese coro que todo el mundo conoce en Navidad) se sigue cantando en todo el mundo 280 a\xF1os despu\xE9s.",
         yt:"https://www.youtube.com/results?search_query=George+Frideric+Handel+composer+classical+music", sp:"https://open.spotify.com/search/George%20Frideric%20Handel%20composer%20classical%20music" },
-      { n:"Antonio Vivaldi", y:"1678-1741", note:"Sacerdote pelirrojo veneciano que compuso m\xE1s de 500 conciertos. Las Cuatro Estaciones \u2014 que ya has escuchado aunque no lo sepas \u2014 son suyas.",
+      { n:"Antonio Vivaldi", y:"1678-1741", note:"Sacerdote pelirrojo veneciano que compuso más de 500 conciertos. Quizá ya conozcas uno de sus conciertos, La primavera, de Las cuatro estaciones.",
         yt:"https://www.youtube.com/results?search_query=Antonio+Vivaldi+composer+classical+music", sp:"https://open.spotify.com/search/Antonio%20Vivaldi%20composer%20classical%20music" },
       { n:"Claudio Monteverdi", y:"1567-1643", note:"Invent\xF3 la \xF3pera tal como la conocemos. Su obra L\u2019Orfeo de 1607 fue la primera vez que alguien cont\xF3 una historia completa cantada con orquesta.",
         yt:"https://www.youtube.com/results?search_query=Claudio+Monteverdi+composer+classical+music", sp:"https://open.spotify.com/search/Claudio%20Monteverdi%20composer%20classical%20music" }
@@ -658,7 +486,7 @@ var ERAS = [
         yt:"https://www.youtube.com/results?search_query=Fr%C3%A9d%C3%A9ric+Chopin+composer+classical+music", sp:"https://open.spotify.com/search/Fr%C3%A9d%C3%A9ric%20Chopin%20composer%20classical%20music" },
       { n:"Richard Wagner", y:"1813-1883", note:"El m\xE1s pol\xE9mico de todos. Inventó las \xF3peras de 5 horas donde música, actuaci\xF3n y texto son una sola cosa. Amado u odiado, nadie lo ignoraba.",
         yt:"https://www.youtube.com/results?search_query=Richard+Wagner+composer+classical+music", sp:"https://open.spotify.com/search/Richard%20Wagner%20composer%20classical%20music" },
-      { n:"Piotr Tchaikovsky", y:"1840-1893", note:"El ruso de las melodías irresistibles. El lago de los cisnes, El cascanueces, La bella durmiente \u2014 sus ballets son los m\xE1s famosos del mundo y siguen llenos cada noche.",
+      { n:"Piotr Tchaikovsky", y:"1840-1893", note:"El ruso de las melodías irresistibles. Entre sus ballets más conocidos están El lago de los cisnes, El cascanueces y La bella durmiente.",
         yt:"https://www.youtube.com/results?search_query=Piotr+Tchaikovsky+composer+classical+music", sp:"https://open.spotify.com/search/Piotr%20Tchaikovsky%20composer%20classical%20music" },
       { n:"Johannes Brahms", y:"1833-1897", note:"El serio del grupo. Mientras todos se dejaban llevar por las emociones, Brahms manten\xEDa el orden y la estructura. Pero con una profundidad emocional que te parte el alma.",
         yt:"https://www.youtube.com/results?search_query=Johannes+Brahms+composer+classical+music", sp:"https://open.spotify.com/search/Johannes%20Brahms%20composer%20classical%20music" },
@@ -668,10 +496,10 @@ var ERAS = [
         yt:"https://www.youtube.com/results?search_query=Franz+Liszt+composer+classical+music", sp:"https://open.spotify.com/search/Franz%20Liszt%20composer%20classical%20music" }
     ]},
   { id:"moderno", name:"Moderno / S. XX", years:"1900-1990", c:"#3d3d3d",
-    desc:"Imagina que alguien llega y dice: \u201ctiremos a la basura las reglas de los \xFAltimos 400 a\xF1os\u201d. Eso hizo el siglo XX con la m\xFAsica. Stravinsky estrenó una obra en 1913 que prov\xF3c\xF3 una pelea en el teatro \u2014 literalmente. Schoenberg decidi\xF3 que ya no hab\xEDa notas \u201ccorrectas\u201d. Debussy hizo sonar la m\xFAsica como niebla. Y m\xE1s tarde Glass y P\xE4rt fueron al extremo opuesto: lo m\xE1s simple posible.",
+    desc:"Imagina que alguien llega y dice: \u201ctiremos a la basura las reglas de los últimos 400 años\u201d. Eso hizo el siglo XX con la música. Stravinsky estrenó una obra en 1913 que provocó una pelea en el teatro. Schoenberg decidió que ya no había notas \u201ccorrectas\u201d. Debussy hizo sonar la música como niebla. Y más tarde Glass y Pärt fueron al extremo opuesto: lo más simple posible.",
     caract:["Se rompen las reglas de la armon\xEDa tradicional","M\xFAsica que suena \u201crara\u201d a prop\xF3sito","Impresionismo: evoca im\xE1genes y sensaciones","Nace la m\xFAsica electr\xF3nica y concreta","Minimalismo: menos es m\xE1s","Cada compositor va por su propio camino"],
     comp:[
-      { n:"Claude Debussy", y:"1862-1918", note:"Hizo que la m\xFAsica sonara como pintar con acuarelas. Sus obras no tienen melodías claras \u2014 son ambientes, colores, sensaciones. El Claro de luna es suyo.",
+      { n:"Claude Debussy", y:"1862-1918", note:"Hizo que la música sonara como pintar con acuarelas. En sus obras puedes fijarte en cómo cambia el sonido de los instrumentos. El Claro de luna es suyo.",
         yt:"https://www.youtube.com/results?search_query=Claude+Debussy+composer+classical+music", sp:"https://open.spotify.com/search/Claude%20Debussy%20composer%20classical%20music" },
       { n:"Igor Stravinsky", y:"1882-1971", note:"Su La Consagración de la Primavera (1913) provocó un escándalo tan grande que hubo peleas en el teatro el día del estreno. Hoy es una obra maestra incuestionable.",
         yt:"https://www.youtube.com/results?search_query=Igor+Stravinsky+composer+classical+music", sp:"https://open.spotify.com/search/Igor%20Stravinsky%20composer%20classical%20music" },
@@ -685,7 +513,7 @@ var ERAS = [
         yt:"https://www.youtube.com/results?search_query=Arvo+P%C3%A4rt+composer+classical+music", sp:"https://open.spotify.com/search/Arvo%20P%C3%A4rt%20composer%20classical%20music" }
     ]},
   { id:"neocon", name:"Neocl\xE1sico / Hoy", years:"1990-presente", c:"#a0522d",
-    desc:"Esta es la m\xFAsica cl\xE1sica que ya escuchas sin saber que es cl\xE1sica. Est\xE1 en pel\xEDculas como Interstellar o Arrival, en playlists de estudio en Spotify, en series de Netflix. Compositores de hoy mezclan piano, cuerdas y electr\xF3nica para crear algo completamente nuevo. No necesitas saber nada de m\xFAsica para emocionarte con ella \u2014 ese es el punto.",
+    desc:"Esta es la música clásica que ya escuchas sin saber que es clásica. Está en películas como Interstellar o Arrival, en playlists de estudio en Spotify, en series de Netflix. Compositores de hoy mezclan piano, cuerdas y electrónica para crear algo completamente nuevo. No necesitas saber nada de música para emocionarte con ella.",
     caract:["M\xFAsica que ya escuchas en pel\xEDculas y series","Piano + electr\xF3nica mezclados","Sin reglas fijas: cada quien su estilo","En Spotify igual que cualquier artista pop","No necesitas formaci\xF3n para disfrutarla","Es el puente entre lo cl\xE1sico y lo moderno"],
     comp:[
       { n:"Ludovico Einaudi", y:"1955-, Tur\xEDn, Italia", note:"El compositor cl\xE1sico m\xE1s escuchado del mundo en streaming. Sus piezas de piano son el punto de entrada perfecto. Si no lo conoces, empieza por Nuvole Bianche.",
@@ -694,7 +522,7 @@ var ERAS = [
         yt:"https://www.youtube.com/results?search_query=Max+Richter+composer+classical+music", sp:"https://open.spotify.com/search/Max%20Richter%20composer%20classical%20music" },
       { n:"Hans Zimmer", y:"1957-, Frankfurt, Alemania", note:"El compositor de Interstellar, El Rey Le\xF3n, Gladiador, Dune y Oppenheimer. Probablemente ya tienes alguna de sus m\xFAsicas en tu cabeza ahora mismo.",
         yt:"https://www.youtube.com/results?search_query=Hans+Zimmer+composer+classical+music", sp:"https://open.spotify.com/search/Hans%20Zimmer%20composer%20classical%20music" },
-      { n:"\xD3lafur Arnalds", y:"1986-, Islandia", note:"Island\xE9s que mezcla piano y electr\xF3nica con una sensibilidad \xFAnica. En su \xE1lbum re:member us\xF3 robots que tocan el piano de forma aleatoria \u2014 cada reproducci\xF3n es diferente.",
+      { n:"Ólafur Arnalds", y:"1986-, Islandia", note:"Islandés que mezcla piano y electrónica con una sensibilidad única. En su álbum re:member usó robots que tocan el piano de forma aleatoria. Cada vez suena diferente.",
         yt:"https://www.youtube.com/results?search_query=%C3%93lafur+Arnalds+composer+classical+music", sp:"https://open.spotify.com/search/%C3%93lafur%20Arnalds%20composer%20classical%20music" },
       { n:"Nils Frahm", y:"1982-, Hamburgo, Alemania", note:"Toca piano cl\xE1sico y sintetizadores al mismo tiempo, en vivo, sin separarlos. Sus conciertos son experiencias \xFAnicas. No entra en ninguna categor\xEDa y eso lo hace especial.",
         yt:"https://www.youtube.com/results?search_query=Nils+Frahm+composer+classical+music", sp:"https://open.spotify.com/search/Nils%20Frahm%20composer%20classical%20music" },
@@ -702,75 +530,75 @@ var ERAS = [
         yt:"https://www.youtube.com/results?search_query=Johann+Johannsson+composer+classical+music", sp:"https://open.spotify.com/search/Johann%20Johannsson%20composer%20classical%20music" },
       { n:"Ryuichi Sakamoto", y:"1952-2023, Tokio, Jap\xF3n", note:"Japon\xE9s que fusion\xF3 Oriente y Occidente, cl\xE1sico y electr\xF3nico. Compuso Merry Christmas Mr. Lawrence. Su \xFAltimo \xE1lbum lo grab\xF3 sabiendo que se estaba muriendo.",
         yt:"https://www.youtube.com/results?search_query=Ryuichi+Sakamoto+composer+classical+music", sp:"https://open.spotify.com/search/Ryuichi%20Sakamoto%20composer%20classical%20music" },
-      { n:"Yann Tiersen", y:"1970-, Brest, Francia", note:"Escribi\xF3 la m\xFAsica de Am\xE9lie (2001) en unas semanas. Esa mezcla de acorde\xF3n, piano y cuerdas que ya conoces \u2014 toda es \xE9l.",
+      { n:"Yann Tiersen", y:"1970-, Brest, Francia", note:"Escribió la música de Amélie (2001) en unas semanas. Escucha cómo combina el acordeón, el piano y las cuerdas.",
         yt:"https://www.youtube.com/results?search_query=Yann+Tiersen+composer+classical+music", sp:"https://open.spotify.com/search/Yann%20Tiersen%20composer%20classical%20music" }
     ]}
 ];
 
 var FORMAS = [
   { id:"sinfonia", name:"Sinfonía", sub:"La gran obra para orquesta completa",
-    desc:"Una sinfonía es básicamente la obra más ambiciosa que puede escribir un compositor. Imagina más de 80 músicos tocando juntos durante 30 o 40 minutos, divididos en 4 partes llamadas movimientos. Cada parte tiene su propio carácter — una enérgica, una lenta y emotiva, una más ligera y una final que cierra todo. Es como una película sin palabras.",
-    movs:["1ª parte — Rápido y enérgico: arranca con fuerza, presenta las melodías principales. Aquí están los ta-ta-ta-TA de Beethoven.","2ª parte — Lento y emotivo: el corazón de la sinfonía. Aquí es donde a la gente le da ganas de llorar.","3ª parte — Juguetón o elegante: un respiro. La tensión baja, la música baila un poco.","4ª parte — Rápido y conclusivo: el gran final. Todo se acelera y llega al cierre con energía."],
+    desc:"Una sinfonía es básicamente la obra más ambiciosa que puede escribir un compositor. Imagina más de 80 músicos tocando juntos durante 30 o 40 minutos, divididos en 4 partes llamadas movimientos. La primera suele ser enérgica. Después vienen una parte lenta, otra más ligera y el final. Es como una película sin palabras.",
+    movs:["1ª parte. Rápido y enérgico: arranca con fuerza, presenta las melodías principales. Aquí están los ta-ta-ta-TA de Beethoven.","2ª parte. Lento y emotivo: el corazón de la sinfonía. Aquí es donde a la gente le da ganas de llorar.","3ª parte. Juguetón o elegante: un respiro. La tensión baja, la música baila un poco.","4ª parte. Rápido y conclusivo: el gran final. Todo se acelera y llega al cierre con energía."],
     tempos:[["Largo","Muy lento, casi solemne","= 40-60"],["Adagio","Lento y expresivo","= 60-66"],["Andante","A paso tranquilo, como caminando","= 76-108"],["Moderato","Ni rápido ni lento","= 108-120"],["Allegro","Rápido y con vida","= 120-156"],["Presto","Muy rápido, casi frenético","= 168-200"]],
     example:"Ese ta-ta-ta-TA que todo el mundo conoce de Beethoven es solo el arranque de los primeros segundos. La Sinfonía nº5 completa dura 33 minutos y es un viaje del oscuro destino a la victoria total.",
     ejemplos:[
-      { t:"Sinfonía n.5 — Beethoven", d:"Los 4 movimientos completos. Del destino oscuro a la victoria.", yt:"https://www.youtube.com/results?search_query=Sinfon%C3%ADa+n.5+%E2%80%94+Beethoven+classical+music", sp:"https://open.spotify.com/search/Sinfon%C3%ADa%20n.5%20%E2%80%94%20Beethoven%20classical%20music" },
-      { t:"Sinfonía n.9 Del Nuevo Mundo — Dvorak", d:"La 2ª parte es una de las melodías más bellas que existen. La reconocerás.", yt:"https://www.youtube.com/results?search_query=Sinfon%C3%ADa+n.9+Del+Nuevo+Mundo+%E2%80%94+Dvorak+classical+music", sp:"https://open.spotify.com/search/Sinfon%C3%ADa%20n.9%20Del%20Nuevo%20Mundo%20%E2%80%94%20Dvorak%20classical%20music" },
-      { t:"Sinfonía n.40 — Mozart", d:"Más intensa y dramática de lo habitual en Mozart. Perfecta para empezar.", yt:"https://www.youtube.com/results?search_query=Sinfon%C3%ADa+n.40+%E2%80%94+Mozart+classical+music", sp:"https://open.spotify.com/search/Sinfon%C3%ADa%20n.40%20%E2%80%94%20Mozart%20classical%20music" }
+      { t:"Sinfonía n.5 · Beethoven", d:"Los 4 movimientos completos. Del destino oscuro a la victoria.", yt:"https://www.youtube.com/results?search_query=Sinfon%C3%ADa+n.5+%E2%80%94+Beethoven+classical+music", sp:"https://open.spotify.com/search/Sinfon%C3%ADa%20n.5%20%E2%80%94%20Beethoven%20classical%20music" },
+      { t:"Sinfonía n.9 Del Nuevo Mundo · Dvorak", d:"La 2ª parte es una de las melodías más bellas que existen. La reconocerás.", yt:"https://www.youtube.com/results?search_query=Sinfon%C3%ADa+n.9+Del+Nuevo+Mundo+%E2%80%94+Dvorak+classical+music", sp:"https://open.spotify.com/search/Sinfon%C3%ADa%20n.9%20Del%20Nuevo%20Mundo%20%E2%80%94%20Dvorak%20classical%20music" },
+      { t:"Sinfonía n.40 · Mozart", d:"Más intensa y dramática de lo habitual en Mozart. Perfecta para empezar.", yt:"https://www.youtube.com/results?search_query=Sinfon%C3%ADa+n.40+%E2%80%94+Mozart+classical+music", sp:"https://open.spotify.com/search/Sinfon%C3%ADa%20n.40%20%E2%80%94%20Mozart%20classical%20music" }
     ]},
   { id:"concierto", name:"Concierto", sub:"Un solista contra toda la orquesta",
     desc:"Imagina un debate entre una sola persona y un equipo de 80. Eso es un concierto: un músico solista (pianista, violinista, chelista...) que dialoga, compite y se luce frente a toda la orquesta. Tiene 3 partes. El momento más emocionante es la cadenza: un pasaje donde el solista toca completamente solo, improvisando ante el público.",
-    movs:["1ª parte — Rápido: la orquesta presenta las melodías, luego el solista entra y las transforma con virtuosismo.","2ª parte — Lento y cantado: el momento más íntimo. El solista 'canta' con su instrumento. Aquí está la magia.","3ª parte — Rápido y brillante: el gran duelo final. Incluye la cadenza donde el solista brilla completamente solo."],
-    tempos:[], example:"El 2º movimiento del Concierto para piano nº21 de Mozart se hizo famoso por la película Elvira Madigan. Esa melodía de piano que flota sobre las cuerdas — eso es un concierto en su momento más puro.",
+    movs:["1ª parte. Rápido: la orquesta presenta las melodías, luego el solista entra y las transforma con virtuosismo.","2ª parte. Lento y cantado: el momento más íntimo. El solista 'canta' con su instrumento. Aquí está la magia.","3ª parte. Rápido y brillante: el gran duelo final. Incluye la cadenza donde el solista brilla completamente solo."],
+    tempos:[], example:"El 2º movimiento del Concierto para piano nº21 de Mozart se hizo famoso por la película Elvira Madigan. Escucha cómo el piano lleva la melodía mientras las cuerdas lo acompañan.",
     ejemplos:[
-      { t:"Concierto para piano n.21 — Mozart", d:"El 2º movimiento es una de las melodías más bellas que existen.", yt:"https://www.youtube.com/results?search_query=Concierto+para+piano+n.21+%E2%80%94+Mozart+classical+music", sp:"https://open.spotify.com/search/Concierto%20para%20piano%20n.21%20%E2%80%94%20Mozart%20classical%20music" },
-      { t:"Las Cuatro Estaciones — Vivaldi", d:"4 conciertos para violín que pintan la primavera, verano, otoño e invierno en música.", yt:"https://www.youtube.com/results?search_query=Las+Cuatro+Estaciones+%E2%80%94+Vivaldi+classical+music", sp:"https://open.spotify.com/search/Las%20Cuatro%20Estaciones%20%E2%80%94%20Vivaldi%20classical%20music" },
-      { t:"Concierto para piano n.1 — Tchaikovsky", d:"La apertura más reconocida de la historia. Esos acordes de piano al inicio — los conoces.", yt:"https://www.youtube.com/results?search_query=Concierto+para+piano+n.1+%E2%80%94+Tchaikovsky+classical+music", sp:"https://open.spotify.com/search/Concierto%20para%20piano%20n.1%20%E2%80%94%20Tchaikovsky%20classical%20music" }
+      { t:"Concierto para piano n.21 · Mozart", d:"El 2º movimiento es una de las melodías más bellas que existen.", yt:"https://www.youtube.com/results?search_query=Concierto+para+piano+n.21+%E2%80%94+Mozart+classical+music", sp:"https://open.spotify.com/search/Concierto%20para%20piano%20n.21%20%E2%80%94%20Mozart%20classical%20music" },
+      { t:"Las Cuatro Estaciones · Vivaldi", d:"4 conciertos para violín que pintan la primavera, verano, otoño e invierno en música.", yt:"https://www.youtube.com/results?search_query=Las+Cuatro+Estaciones+%E2%80%94+Vivaldi+classical+music", sp:"https://open.spotify.com/search/Las%20Cuatro%20Estaciones%20%E2%80%94%20Vivaldi%20classical%20music" },
+      { t:"Concierto para piano n.1 · Tchaikovsky", d:"La apertura más reconocida de la historia. Quizá reconozcas los primeros acordes del piano.", yt:"https://www.youtube.com/results?search_query=Concierto+para+piano+n.1+%E2%80%94+Tchaikovsky+classical+music", sp:"https://open.spotify.com/search/Concierto%20para%20piano%20n.1%20%E2%80%94%20Tchaikovsky%20classical%20music" }
     ]},
   { id:"sonata", name:"Sonata", sub:"Música íntima para 1 o 2 instrumentos",
-    desc:"Si la sinfonía es una película épica, la sonata es una conversación íntima. Es una obra para uno o dos instrumentos — normalmente piano solo, o violín con piano. Sin la masa de una orquesta, cada nota cuenta el doble. La sonata plantea una idea musical, la complica, la lleva al límite y luego la resuelve. Como un conflicto que encuentra paz.",
-    movs:["Exposición: aparecen dos melodías con caracteres opuestos — una fuerte, una suave. Esto crea la tensión.","Desarrollo: las melodías se fragmentan, se mezclan, se pelean entre sí. El momento más dramático.","Recapitulación: las melodías regresan, ahora reconciliadas. El conflicto se resuelve.","Coda (a veces): un cierre inesperado. Beethoven lo usaba para dar un último giro sorpresa."],
-    tempos:[], example:"El Claro de Luna de Beethoven: ese primer movimiento con sus notas repetidas en el grave es reconocible mundialmente. Pero la sonata completa tiene 3 partes — y la última es una tormenta total.",
+    desc:"Si la sinfonía es una película épica, la sonata es una conversación íntima. Es una obra para uno o dos instrumentos, normalmente piano solo o violín con piano. Sin la masa de una orquesta, cada nota cuenta el doble. La sonata plantea una idea musical, la complica, la lleva al límite y luego la resuelve. Como un conflicto que encuentra paz.",
+    movs:["Exposición: aparecen dos melodías distintas, una fuerte y otra suave. Esto crea la tensión.","Desarrollo: las melodías se fragmentan, se mezclan, se pelean entre sí. El momento más dramático.","Recapitulación: las melodías regresan, ahora reconciliadas. El conflicto se resuelve.","Coda (a veces): un cierre inesperado. Beethoven lo usaba para dar un último giro sorpresa."],
+    tempos:[], example:"El Claro de Luna de Beethoven: ese primer movimiento con sus notas repetidas en el grave es reconocible mundialmente. Pero la sonata completa tiene tres partes. La última suena como una tormenta.",
     ejemplos:[
-      { t:"Claro de luna Op.27 n.2 — Beethoven", d:"Del susurro nocturno del 1er movimiento a la tormenta del 3º. Escúchala completa.", yt:"https://www.youtube.com/results?search_query=Claro+de+luna+Op.27+n.2+%E2%80%94+Beethoven+classical+music", sp:"https://open.spotify.com/search/Claro%20de%20luna%20Op.27%20n.2%20%E2%80%94%20Beethoven%20classical%20music" },
-      { t:"Sonata K.331 Alla Turca — Mozart", d:"El 3er movimiento (la Marcha Turca) es una de las piezas de piano más famosas de la historia.", yt:"https://www.youtube.com/results?search_query=Sonata+K.331+Alla+Turca+%E2%80%94+Mozart+classical+music", sp:"https://open.spotify.com/search/Sonata%20K.331%20Alla%20Turca%20%E2%80%94%20Mozart%20classical%20music" },
-      { t:"Nocturnos Op.9 — Chopin", d:"El nocturno es una sonata más libre y poética. Los de Chopin son perfectos para comenzar.", yt:"https://www.youtube.com/results?search_query=Nocturnos+Op.9+%E2%80%94+Chopin+classical+music", sp:"https://open.spotify.com/search/Nocturnos%20Op.9%20%E2%80%94%20Chopin%20classical%20music" }
+      { t:"Claro de luna Op.27 n.2 · Beethoven", d:"Del susurro nocturno del 1er movimiento a la tormenta del 3º. Escúchala completa.", yt:"https://www.youtube.com/results?search_query=Claro+de+luna+Op.27+n.2+%E2%80%94+Beethoven+classical+music", sp:"https://open.spotify.com/search/Claro%20de%20luna%20Op.27%20n.2%20%E2%80%94%20Beethoven%20classical%20music" },
+      { t:"Sonata K.331 Alla Turca · Mozart", d:"El 3er movimiento (la Marcha Turca) es una de las piezas de piano más famosas de la historia.", yt:"https://www.youtube.com/results?search_query=Sonata+K.331+Alla+Turca+%E2%80%94+Mozart+classical+music", sp:"https://open.spotify.com/search/Sonata%20K.331%20Alla%20Turca%20%E2%80%94%20Mozart%20classical%20music" },
+      { t:"Nocturnos Op.9 · Chopin", d:"El nocturno es una sonata más libre y poética. Los de Chopin son perfectos para comenzar.", yt:"https://www.youtube.com/results?search_query=Nocturnos+Op.9+%E2%80%94+Chopin+classical+music", sp:"https://open.spotify.com/search/Nocturnos%20Op.9%20%E2%80%94%20Chopin%20classical%20music" }
     ]},
   { id:"opera", name:"Ópera", sub:"Teatro donde todo se canta",
-    desc:"La ópera es teatro musical: los personajes no hablan, cantan todo — incluyendo los diálogos. Hay una historia, actores, vestuarios, escenografía, y una orquesta completa tocando en vivo. Nació en Italia alrededor de 1600 y desde entonces se convirtió en el espectáculo más completo que existe. Aunque parezca difícil de entrar, hay momentos que te erizan la piel aunque no sepas italiano.",
+    desc:"La ópera es teatro musical: los personajes no hablan, cantan hasta los diálogos. Hay una historia, actores, vestuarios, escenografía, y una orquesta completa tocando en vivo. Nació en Italia alrededor de 1600 y desde entonces se convirtió en el espectáculo más completo que existe. Aunque parezca difícil de entrar, hay momentos que te erizan la piel aunque no sepas italiano.",
     movs:["Obertura: la orquesta toca sola antes de que suba el telón. Es el 'preview' de la historia.","Recitativo: los personajes hablan cantando para avanzar la historia. Es como el diálogo normal pero en notas.","Aria: la gran canción solista. El personaje para la acción y expresa sus emociones. Aquí están los momentos más famosos.","Dúo / Coro: varios cantando juntos. Los momentos de mayor impacto colectivo y gozo musical."],
-    tempos:[], example:"En La Traviata de Verdi, el Brindis (¡bebamos!) es uno de los momentos más festivos de toda la música. Y Nessun Dorma de Puccini es el aria de tenor más famosa del mundo — probablemente ya la conoces.",
+    tempos:[], example:"En La Traviata de Verdi, el Brindis (¡bebamos!) es uno de los momentos más festivos de toda la música. Y Nessun Dorma de Puccini es el aria de tenor más famosa del mundo. Quizá ya la conozcas.",
     ejemplos:[
-      { t:"Nessun Dorma — Puccini (Turandot)", d:"El aria de tenor más famosa de la historia. Si no la conoces, cambia eso ahora mismo.", yt:"https://www.youtube.com/results?search_query=Nessun+Dorma+%E2%80%94+Puccini+%28Turandot%29+classical+music", sp:"https://open.spotify.com/search/Nessun%20Dorma%20%E2%80%94%20Puccini%20%28Turandot%29%20classical%20music" },
-      { t:"La Reina de la Noche — Mozart (La Flauta Mágica)", d:"Una soprano cantando notas que parecen imposibles. Uno de los momentos más espectaculares de la música.", yt:"https://www.youtube.com/results?search_query=La+Reina+de+la+Noche+%E2%80%94+Mozart+%28La+Flauta+M%C3%A1gica%29+classical+music", sp:"https://open.spotify.com/search/La%20Reina%20de%20la%20Noche%20%E2%80%94%20Mozart%20%28La%20Flauta%20M%C3%A1gica%29%20classical%20music" },
-      { t:"O mio babbino caro — Puccini (Gianni Schicchi)", d:"3 minutos que te dejan sin palabras. La has escuchado en películas sin saberlo.", yt:"https://www.youtube.com/results?search_query=O+mio+babbino+caro+%E2%80%94+Puccini+%28Gianni+Schicchi%29+classical+music", sp:"https://open.spotify.com/search/O%20mio%20babbino%20caro%20%E2%80%94%20Puccini%20%28Gianni%20Schicchi%29%20classical%20music" }
+      { t:"Nessun Dorma · Puccini (Turandot)", d:"El aria de tenor más famosa de la historia. Si no la conoces, cambia eso ahora mismo.", yt:"https://www.youtube.com/results?search_query=Nessun+Dorma+%E2%80%94+Puccini+%28Turandot%29+classical+music", sp:"https://open.spotify.com/search/Nessun%20Dorma%20%E2%80%94%20Puccini%20%28Turandot%29%20classical%20music" },
+      { t:"La Reina de la Noche · Mozart (La Flauta Mágica)", d:"Una soprano cantando notas que parecen imposibles. Uno de los momentos más espectaculares de la música.", yt:"https://www.youtube.com/results?search_query=La+Reina+de+la+Noche+%E2%80%94+Mozart+%28La+Flauta+M%C3%A1gica%29+classical+music", sp:"https://open.spotify.com/search/La%20Reina%20de%20la%20Noche%20%E2%80%94%20Mozart%20%28La%20Flauta%20M%C3%A1gica%29%20classical%20music" },
+      { t:"O mio babbino caro · Puccini (Gianni Schicchi)", d:"3 minutos que te dejan sin palabras. La has escuchado en películas sin saberlo.", yt:"https://www.youtube.com/results?search_query=O+mio+babbino+caro+%E2%80%94+Puccini+%28Gianni+Schicchi%29+classical+music", sp:"https://open.spotify.com/search/O%20mio%20babbino%20caro%20%E2%80%94%20Puccini%20%28Gianni%20Schicchi%29%20classical%20music" }
     ]},
   { id:"cuarteto", name:"Cuarteto de cuerdas", sub:"Una conversación entre 4 músicos",
-    desc:"Cuatro músicos — dos violines, una viola y un violonchelo — tocando juntos sin más. Sin piano, sin vientos, sin orquesta. Solo cuatro voces de cuerda dialogando. Es la forma más íntima y exigente de la música clásica: sin la masa de una orquesta que tape los errores, cada nota queda completamente expuesta. Los compositores guardaban sus ideas más profundas para el cuarteto.",
-    movs:["1ª parte: los cuatro instrumentos debaten como cuatro personas con opiniones distintas. Energía y conversación.","2ª parte: lenta y profunda. Casi siempre el momento más emotivo — a veces devastador.","3ª parte: más ligera, como un baile. Un descanso necesario entre tanta intensidad.","4ª parte: el final, rápido y brillante. A veces un tema que regresa una y otra vez como un estribillo."],
+    desc:"En un cuarteto de cuerda tocan juntos dos violines, una viola y un violonchelo. Sin piano, sin vientos, sin orquesta. Solo cuatro voces de cuerda dialogando. Es la forma más íntima y exigente de la música clásica: sin la masa de una orquesta que tape los errores, cada nota queda completamente expuesta. Los compositores guardaban sus ideas más profundas para el cuarteto.",
+    movs:["1ª parte: los cuatro instrumentos debaten como cuatro personas con opiniones distintas. Energía y conversación.","2ª parte: lenta y profunda. Casi siempre el momento más emotivo.","3ª parte: más ligera, como un baile. Un descanso necesario entre tanta intensidad.","4ª parte: el final, rápido y brillante. A veces un tema que regresa una y otra vez como un estribillo."],
     tempos:[], example:"El Cuarteto 'La muerte y la doncella' de Schubert: el 2º movimiento es tan bello que Brahms, al escucharlo, dijo que nunca podría escribir algo así.",
     ejemplos:[
-      { t:"La muerte y la doncella — Schubert", d:"El 2º movimiento parte el corazón. Una de las experiencias más poderosas de la música clásica.", yt:"https://www.youtube.com/results?search_query=La+muerte+y+la+doncella+%E2%80%94+Schubert+classical+music", sp:"https://open.spotify.com/search/La%20muerte%20y%20la%20doncella%20%E2%80%94%20Schubert%20classical%20music" },
-      { t:"Cuarteto n.14 Op.131 — Beethoven", d:"Brahms dijo que era la obra más perfecta jamás escrita. 7 movimientos sin pausa.", yt:"https://www.youtube.com/results?search_query=Cuarteto+n.14+Op.131+%E2%80%94+Beethoven+classical+music", sp:"https://open.spotify.com/search/Cuarteto%20n.14%20Op.131%20%E2%80%94%20Beethoven%20classical%20music" },
-      { t:"Emperor Cuarteto Op.76 n.3 — Haydn", d:"El 2º movimiento usa la melodía que se convirtió en el himno nacional de Alemania.", yt:"https://www.youtube.com/results?search_query=Emperor+Cuarteto+Op.76+n.3+%E2%80%94+Haydn+classical+music", sp:"https://open.spotify.com/search/Emperor%20Cuarteto%20Op.76%20n.3%20%E2%80%94%20Haydn%20classical%20music" }
+      { t:"La muerte y la doncella · Schubert", d:"El 2º movimiento parte el corazón. Una de las experiencias más poderosas de la música clásica.", yt:"https://www.youtube.com/results?search_query=La+muerte+y+la+doncella+%E2%80%94+Schubert+classical+music", sp:"https://open.spotify.com/search/La%20muerte%20y%20la%20doncella%20%E2%80%94%20Schubert%20classical%20music" },
+      { t:"Cuarteto n.14 Op.131 · Beethoven", d:"Brahms dijo que era la obra más perfecta jamás escrita. 7 movimientos sin pausa.", yt:"https://www.youtube.com/results?search_query=Cuarteto+n.14+Op.131+%E2%80%94+Beethoven+classical+music", sp:"https://open.spotify.com/search/Cuarteto%20n.14%20Op.131%20%E2%80%94%20Beethoven%20classical%20music" },
+      { t:"Emperor Cuarteto Op.76 n.3 · Haydn", d:"El 2º movimiento usa la melodía que se convirtió en el himno nacional de Alemania.", yt:"https://www.youtube.com/results?search_query=Emperor+Cuarteto+Op.76+n.3+%E2%80%94+Haydn+classical+music", sp:"https://open.spotify.com/search/Emperor%20Cuarteto%20Op.76%20n.3%20%E2%80%94%20Haydn%20classical%20music" }
     ]},
   { id:"suite", name:"Suite", sub:"Una colección de piezas cortas y contrastantes",
-    desc:"Una suite es como una playlist curada: una serie de piezas cortas, cada una con su carácter y ritmo distinto, agrupadas en un solo conjunto. En el Barroco, eran piezas basadas en danzas de distintos países. Hoy el término también se usa para las bandas sonoras de películas recopiladas en una sola pieza. Son perfectas para escuchar relajado — no requieren toda tu atención de una sola vez.",
+    desc:"Una suite es como una playlist curada: una serie de piezas cortas, cada una con su carácter y ritmo distinto, agrupadas en un solo conjunto. En el Barroco, eran piezas basadas en danzas de distintos países. Hoy el término también se usa para las bandas sonoras de películas recopiladas en una sola pieza. Puedes escuchar una pieza hoy y dejar las demás para otro día.",
     movs:["Allemande: danza alemana, tranquila y fluida. Suele abrir la suite como una introducción elegante.","Courante: más rápida y animada, de origen italiano o francés. El ritmo sube.","Sarabande: lenta, solemne, de origen español. El momento más emotivo y meditativo.","Gigue: danza saltarina de origen irlandés. Cierra la suite con energía y buen humor."],
     tempos:[], example:"Las Suites para violonchelo de Bach son la obra cumbre del instrumento. El Preludio de la Suite nº1 es tan conocido que lo escucharás en anuncios, películas y bodas sin saber que es de 1717.",
     ejemplos:[
-      { t:"Suite para violonchelo n.1 — Bach", d:"El Preludio es una de las piezas más reconocibles de toda la música clásica.", yt:"https://www.youtube.com/results?search_query=Suite+para+violonchelo+n.1+%E2%80%94+Bach+classical+music", sp:"https://open.spotify.com/search/Suite%20para%20violonchelo%20n.1%20%E2%80%94%20Bach%20classical%20music" },
-      { t:"Peer Gynt Suite n.1 — Grieg", d:"'En la mañana' y 'En el salón del rey de la montaña' son dos de las piezas más famosas que existen.", yt:"https://www.youtube.com/results?search_query=Peer+Gynt+Suite+n.1+%E2%80%94+Grieg+classical+music", sp:"https://open.spotify.com/search/Peer%20Gynt%20Suite%20n.1%20%E2%80%94%20Grieg%20classical%20music" },
-      { t:"Los Planetas — Holst", d:"Una suite que retrata cada planeta del sistema solar. Marte y Júpiter son especialmente impresionantes.", yt:"https://www.youtube.com/results?search_query=Los+Planetas+%E2%80%94+Holst+classical+music", sp:"https://open.spotify.com/search/Los%20Planetas%20%E2%80%94%20Holst%20classical%20music" }
+      { t:"Suite para violonchelo n.1 · Bach", d:"El Preludio es una de las piezas más reconocibles de toda la música clásica.", yt:"https://www.youtube.com/results?search_query=Suite+para+violonchelo+n.1+%E2%80%94+Bach+classical+music", sp:"https://open.spotify.com/search/Suite%20para%20violonchelo%20n.1%20%E2%80%94%20Bach%20classical%20music" },
+      { t:"Peer Gynt Suite n.1 · Grieg", d:"'En la mañana' y 'En el salón del rey de la montaña' son dos de las piezas más famosas que existen.", yt:"https://www.youtube.com/results?search_query=Peer+Gynt+Suite+n.1+%E2%80%94+Grieg+classical+music", sp:"https://open.spotify.com/search/Peer%20Gynt%20Suite%20n.1%20%E2%80%94%20Grieg%20classical%20music" },
+      { t:"Los Planetas · Holst", d:"Una suite que retrata cada planeta del sistema solar. Marte y Júpiter son especialmente impresionantes.", yt:"https://www.youtube.com/results?search_query=Los+Planetas+%E2%80%94+Holst+classical+music", sp:"https://open.spotify.com/search/Los%20Planetas%20%E2%80%94%20Holst%20classical%20music" }
     ]},
   { id:"requiem", name:"Réquiem", sub:"Una misa para los que ya no están",
-    desc:"Un réquiem es una misa de difuntos — música escrita para honrar a los muertos. Pero en manos de los grandes compositores se convirtió en algo mucho más poderoso: una obra dramática para coro, solistas y orquesta donde el texto religioso (en latín) se transforma en una experiencia humana universal sobre la muerte, el juicio y la esperanza. Algunos son aterradores. Otros, de una paz profunda.",
-    movs:["Introitus: apertura solemne. 'Dales descanso eterno, Señor.' La música entra despacio, con peso.","Kyrie: 'Señor, ten piedad.' Suele ser una fuga intensa — varias voces que se persiguen.","Dies Irae: 'El día de la ira.' El Juicio Final. El momento más dramático y poderoso de cualquier réquiem.","Lacrimosa: 'Día de lágrimas.' El momento más conmovedor. Mozart solo alcanzó a escribir 8 compases.","Agnus Dei / Lux aeterna: el cierre en paz. 'Dales la luz eterna.' La música se calma y se abre."],
+    desc:"Un réquiem es una misa de difuntos, con música escrita para honrar a los muertos. Pero en manos de los grandes compositores se convirtió en algo mucho más poderoso: una obra dramática para coro, solistas y orquesta donde el texto religioso (en latín) se transforma en una experiencia humana universal sobre la muerte, el juicio y la esperanza. Algunos son aterradores. Otros, de una paz profunda.",
+    movs:["Introitus: apertura solemne. 'Dales descanso eterno, Señor.' La música entra despacio, con peso.","Kyrie: 'Señor, ten piedad.' Suele ser una fuga. Escucha cómo entra una voz después de otra.","Dies Irae: 'El día de la ira.' El Juicio Final. El momento más dramático y poderoso de cualquier réquiem.","Lacrimosa: 'Día de lágrimas.' El momento más conmovedor. Mozart solo alcanzó a escribir 8 compases.","Agnus Dei / Lux aeterna: el cierre en paz. 'Dales la luz eterna.' La música se calma y se abre."],
     tempos:[], example:"El Réquiem de Mozart quedó incompleto porque murió mientras lo escribía. La Lacrimosa, de la que solo terminó 8 compases, es una de las melodías más emotivas que existen.",
     ejemplos:[
-      { t:"Réquiem K.626 — Mozart", d:"La Lacrimosa es el momento más conmovedor. Mozart murió sin terminarla.", yt:"https://www.youtube.com/results?search_query=R%C3%A9quiem+K.626+%E2%80%94+Mozart+classical+music", sp:"https://open.spotify.com/search/R%C3%A9quiem%20K.626%20%E2%80%94%20Mozart%20classical%20music" },
-      { t:"Réquiem — Verdi", d:"El Dies Irae más poderoso que existe. Dramático como ningún otro. Te sacude.", yt:"https://www.youtube.com/results?search_query=R%C3%A9quiem+%E2%80%94+Verdi+classical+music", sp:"https://open.spotify.com/search/R%C3%A9quiem%20%E2%80%94%20Verdi%20classical%20music" },
-      { t:"Réquiem Alemán Op.45 — Brahms", d:"No en latín sino en alemán. No habla de castigo sino de consuelo. Completamente diferente.", yt:"https://www.youtube.com/results?search_query=R%C3%A9quiem+Alem%C3%A1n+Op.45+%E2%80%94+Brahms+classical+music", sp:"https://open.spotify.com/search/R%C3%A9quiem%20Alem%C3%A1n%20Op.45%20%E2%80%94%20Brahms%20classical%20music" }
+      { t:"Réquiem K.626 · Mozart", d:"La Lacrimosa es el momento más conmovedor. Mozart murió sin terminarla.", yt:"https://www.youtube.com/results?search_query=R%C3%A9quiem+K.626+%E2%80%94+Mozart+classical+music", sp:"https://open.spotify.com/search/R%C3%A9quiem%20K.626%20%E2%80%94%20Mozart%20classical%20music" },
+      { t:"Réquiem · Verdi", d:"El Dies Irae más poderoso que existe. Dramático como ningún otro. Te sacude.", yt:"https://www.youtube.com/results?search_query=R%C3%A9quiem+%E2%80%94+Verdi+classical+music", sp:"https://open.spotify.com/search/R%C3%A9quiem%20%E2%80%94%20Verdi%20classical%20music" },
+      { t:"Réquiem Alemán Op.45 · Brahms", d:"No en latín sino en alemán. No habla de castigo sino de consuelo. Completamente diferente.", yt:"https://www.youtube.com/results?search_query=R%C3%A9quiem+Alem%C3%A1n+Op.45+%E2%80%94+Brahms+classical+music", sp:"https://open.spotify.com/search/R%C3%A9quiem%20Alem%C3%A1n%20Op.45%20%E2%80%94%20Brahms%20classical%20music" }
     ]}
 ];
 
@@ -784,36 +612,36 @@ var COMPOSITORES = [
     obras:[{t:"Don Giovanni K.527",d:"La ópera perfecta, según muchos. Mezcla comedia y drama de una forma que nadie ha igualado."},{t:"Sinfonía n.40 en sol menor K.550",d:"Más oscura e intensa de lo habitual en Mozart. Una de las más interpretadas del mundo."},{t:"Réquiem en re menor K.626",d:"Su última obra, que dejó sin terminar. Envuelta en misterio desde el principio."},{t:"Concierto para piano n.21 K.467",d:"El 2º movimiento es una de las melodías más bellas que se han escrito jamás."}],
     curiosidad:"El encargo anónimo del Réquiem vino del Conde Walsegg, que quería hacerlo pasar como composición propia. Mozart murió sin terminarlo y nadie supo durante años quién lo había pedido." },
   { id:"beethoven", era:"clasico", eraColor:"#2c5f8a", name:"Ludwig van Beethoven", life:"1770-1827, Bonn, Alemania", tagline:"Sordo, solo y rebelde. El mayor acto de voluntad en la historia del arte.",
-    bio:"Beethoven empezó a perder el oído a los 28 años. En 1802, al borde del suicidio, escribió una carta (el Testamento de Heiligenstadt) donde explicaba su desesperación. Luego decidió seguir. Compuso sus obras más revolucionarias completamente sordo — incluyendo la 9ª Sinfonía, que nunca pudo escuchar. En el estreno, tuvo que ser girado por un cantante para que viera los aplausos que no podía oír.",
+    bio:"Beethoven empezó a perder el oído a los 28 años. En 1802, al borde del suicidio, escribió una carta (el Testamento de Heiligenstadt) donde explicaba su desesperación. Luego decidió seguir. Compuso sus obras más revolucionarias con una pérdida de audición profunda, entre ellas la 9ª Sinfonía, que nunca pudo escuchar. En el estreno, tuvo que ser girado por un cantante para que viera los aplausos que no podía oír.",
     obras:[{t:"Sinfonía n.9 en re menor Op.125",d:"La Oda a la Alegría. Compuesta completamente sordo. Tuvo que ser girado para ver los aplausos."},{t:"Sonata Claro de luna Op.27 n.2",d:"Tres movimientos: del susurro nocturno del 1º al vendaval del 3º."},{t:"Sinfonía n.5 en do menor Op.67",d:"Los cuatro golpes más famosos de la música. El destino tocando a la puerta."},{t:"Cuarteto de cuerdas n.14 Op.131",d:"Siete movimientos sin pausa. Brahms dijo que era la obra más perfecta jamás escrita."}],
     curiosidad:"En el estreno de la 9ª Sinfonía en 1824, Beethoven estaba en el escenario marcando el tempo aunque ya era totalmente sordo. Al terminar, la contralto Caroline Unger lo tomó del brazo y lo giró para que viera la ovación del público." },
   { id:"chopin", era:"romantico", eraColor:"#8a2c2c", name:"Frédéric Chopin", life:"1810-1849, Zelazowa Wola, Polonia", tagline:"El poeta del piano. Un mundo entero en 88 teclas.",
-    bio:"Chopin prácticamente nunca compuso para orquesta. Su universo era el piano y nada más. Huyó de Polonia cuando fue invadida por Rusia y vivió el resto de su vida en París, enfermo de tuberculosis, componiendo en habitaciones pequeñas. Murió a los 39 años. Pidió que su corazón fuera llevado a Varsovia — el resto de su cuerpo está enterrado en París.",
+    bio:"Chopin prácticamente nunca compuso para orquesta. Su universo era el piano y nada más. Huyó de Polonia cuando fue invadida por Rusia y vivió el resto de su vida en París, enfermo de tuberculosis, componiendo en habitaciones pequeñas. Murió a los 39 años. Pidió que su corazón fuera llevado a Varsovia. El resto de su cuerpo está enterrado en París.",
     obras:[{t:"Nocturnos (21 en total)",d:"El género que define a Chopin: meditación nocturna para piano. Íntimos y devastadores."},{t:"Baladas para piano (Op.23, 38, 47, 52)",d:"Cuatro piezas consideradas las cimas más altas de toda la música para piano."},{t:"Estudios Op.10 y Op.25",d:"24 estudios técnicos que al mismo tiempo son 24 obras maestras de expresión pura."},{t:"Concierto para piano n.1 en mi menor Op.11",d:"Lo compuso a los 20 años. Virtuosismo y belleza desde el primer compás."}],
     curiosidad:"Su corazón está conservado en la Iglesia de la Santa Cruz en Varsovia, dentro de una urna de cristal empotrada en un pilar. Cuando murió, pidió específicamente que esa parte de él volviera a su país." },
   { id:"vivaldi", era:"barroco", eraColor:"#1a6b5c", name:"Antonio Vivaldi", life:"1678-1741, Venecia, Italia", tagline:"El Cura Rojo que inventó el concierto solista moderno.",
-    bio:"Vivaldi fue ordenado sacerdote pero nunca ejerció — al parecer por problemas de salud. En cambio, dirigió la orquesta de un orfanato en Venecia famoso en toda Europa por la calidad de sus músicas. Compuso más de 500 conciertos con una velocidad increíble. Murió olvidado y pobre. En el siglo XX encontraron cientos de sus manuscritos guardados en una biblioteca y el mundo lo redescubrió.",
+    bio:"Vivaldi fue ordenado sacerdote pero dejó de celebrar misa, al parecer por problemas de salud. En cambio, dirigió la orquesta de un orfanato en Venecia famoso en toda Europa por la calidad de sus músicas. Compuso más de 500 conciertos con una velocidad increíble. Murió olvidado y pobre. En el siglo XX encontraron cientos de sus manuscritos guardados en una biblioteca y el mundo lo redescubrió.",
     obras:[{t:"Las Cuatro Estaciones Op.8 n.1-4",d:"Cuatro conciertos para violín que pintan la primavera, verano, otoño e invierno en música."},{t:"Gloria en re mayor RV 589",d:"Su obra coral más conocida. Un himno de alegría pura que se canta en todo el mundo."},{t:"L'estro armonico Op.3",d:"12 conciertos que Bach admiraba tanto que los copió y arregló para teclado."}],
     curiosidad:"Bach admiraba tanto a Vivaldi que copió y transcribió 9 de sus conciertos para teclado como ejercicio personal. Sin el Cura Rojo, el propio Bach habría sido diferente." },
   { id:"debussy", era:"moderno", eraColor:"#3d3d3d", name:"Claude Debussy", life:"1862-1918, Saint-Germain-en-Laye, Francia", tagline:"Pintó atmósferas con notas. El inventor del impresionismo musical.",
-    bio:"Debussy se hartó de las reglas musicales alemanas que dominaban su época y decidió crear algo completamente distinto. Su música no tiene melodías claras ni estructuras rígidas — evoca ambientes, colores, sensaciones. Como ver el mundo a través del agua. Odiaba que lo llamaran 'impresionista', pero el nombre se le quedó igual.",
-    obras:[{t:"Preludio a la siesta de un fauno",d:"12 minutos de flauta etérea que cambiaron la historia de la música en 1894."},{t:"La mer — El mar",d:"Tres piezas orquestales que pintan el mar con más viveza que cualquier cuadro."},{t:"Preludios para piano (2 libros)",d:"24 retratos musicales: desde una catedral sumergida hasta fuegos de artificio."},{t:"Suite bergamasque — Claro de luna",d:"El Claro de luna (Clair de lune) es una de las piezas para piano más tocadas del mundo."}],
+    bio:"Debussy se hartó de las reglas musicales alemanas que dominaban su época y decidió crear algo completamente distinto. Su música no tiene melodías claras ni estructuras rígidas. Evoca ambientes, colores, sensaciones. Como ver el mundo a través del agua. Odiaba que lo llamaran 'impresionista', pero el nombre se le quedó igual.",
+    obras:[{t:"Preludio a la siesta de un fauno",d:"12 minutos de flauta etérea que cambiaron la historia de la música en 1894."},{t:"La mer (El mar)",d:"Tres piezas orquestales que pintan el mar con más viveza que cualquier cuadro."},{t:"Preludios para piano (2 libros)",d:"24 retratos musicales: desde una catedral sumergida hasta fuegos de artificio."},{t:"Suite bergamasque, Claro de luna",d:"El Claro de luna (Clair de lune) es una de las piezas para piano más tocadas del mundo."}],
     curiosidad:"Debussy tardó 20 años en terminar su única ópera, Pelléas et Mélisande. En el estreno en 1902 el público se dividió: unos lloraban de emoción, otros se reían de lo extraño que sonaba todo." },
   { id:"handel", era:"barroco", eraColor:"#1a6b5c", name:"George Frideric Handel", life:"1685-1759, Halle, Alemania", tagline:"El rey del espectáculo barroco. El Aleluya que hace ponerse de pie.",
-    bio:"Handel nació el mismo año que Bach pero sus vidas fueron completamente opuestas. Viajó por Italia, se instaló en Londres y se convirtió en el compositor más famoso y exitoso de su tiempo. Dominó primero la ópera italiana y luego reinventó el oratorio en inglés — obras dramáticas para coro y solistas sin escenografía. Su Mesías es todavía hoy la obra coral más interpretada del mundo.",
+    bio:"Handel nació el mismo año que Bach pero sus vidas fueron completamente opuestas. Viajó por Italia, se instaló en Londres y se convirtió en el compositor más famoso y exitoso de su tiempo. Dominó primero la ópera italiana y luego escribió oratorios en inglés. Son obras que cuentan una historia con coro y solistas, sin escenografía. Su Mesías es todavía hoy la obra coral más interpretada del mundo.",
     obras:[{t:"El Mesías HWV 56",d:"El Aleluya del 2º acto es uno de los momentos más poderosos de la música. Se escucha en Navidad en todo el mundo."},{t:"Música acuática HWV 348-350",d:"Suite orquestal compuesta para una fiesta del Rey Jorge I en el Río Támesis."},{t:"Rinaldo HWV 7",d:"Su primera ópera en Londres (1711). El aria Lascia ch'io pianga sigue siendo conocida."}],
     curiosidad:"En el estreno del Mesías en Londres, el Rey Jorge II se puso de pie durante el Aleluya. Por respeto, todo el público hizo lo mismo. Desde ese día es tradición mundial levantarse en ese momento." },
   { id:"schubert", era:"romantico", eraColor:"#8a2c2c", name:"Franz Schubert", life:"1797-1828, Viena, Austria", tagline:"31 años, más de 1.000 obras. El maestro de la canción.",
-    bio:"Schubert nunca fue famoso en vida. Trabajó como maestro de escuela, vivió con amigos porque no podía pagar un cuarto propio, y murió de fiebre tifoidea a los 31 años. A pesar de eso su producción fue monumental — más de 600 canciones, 9 sinfonías y música de cámara que todavía hoy nos deja sin palabras. Todo lo hizo casi solo, sin apoyo oficial ni dinero.",
+    bio:"Schubert nunca fue famoso en vida. Trabajó como maestro de escuela, vivió con amigos porque no podía pagar un cuarto propio, y murió de fiebre tifoidea a los 31 años. Aun así, escribió más de 600 canciones, 9 sinfonías y música de cámara que todavía hoy nos deja sin palabras. Todo lo hizo casi solo, sin apoyo oficial ni dinero.",
     obras:[{t:"La bella molinera D.795",d:"Un ciclo de 20 canciones que cuentan la historia de un amor joven y su desamor."},{t:"El viaje de invierno D.911",d:"24 canciones sobre la soledad y el frío del alma. Una de las obras más oscuras y hermosas que existen."},{t:"Sinfonía n.8 Incompleta D.759",d:"Solo tiene 2 movimientos. Nadie sabe por qué la dejó así. Los dos son perfectos."},{t:"Quinteto La trucha D.667",d:"Para piano y cuerdas. El 4º movimiento usa la melodía de una de sus canciones. Luminoso y mágico."}],
     curiosidad:"Cuando tocó El viaje de invierno a sus amigos por primera vez, les dijo: 'Escuchen estas canciones espantosas.' Sus amigos quedaron en silencio, completamente conmovidos. Schubert no sabía lo que había creado." },
   { id:"wagner", era:"romantico", eraColor:"#8a2c2c", name:"Richard Wagner", life:"1813-1883, Leipzig, Alemania", tagline:"El más amado y más odiado. La ópera como experiencia total.",
-    bio:"Wagner es el compositor más controvertido de la historia — y probablemente el más influyente del siglo XIX. Inventó la idea de que la música, el texto, la actuación y la escenografía deben ser una sola cosa inseparable. Sus óperas duran 4 o 5 horas. Construyó su propio teatro en Bayreuth, Alemania, que sigue funcionando hoy.",
+    bio:"Wagner es el compositor más controvertido de la historia y probablemente el más influyente del siglo XIX. Inventó la idea de que la música, el texto, la actuación y la escenografía deben ser una sola cosa inseparable. Sus óperas duran 4 o 5 horas. Construyó su propio teatro en Bayreuth, Alemania, que sigue funcionando hoy.",
     obras:[{t:"El anillo del nibelungo (4 óperas)",d:"Un ciclo de cuatro óperas basado en mitología germánica. En total dura 15 horas."},{t:"Tristán e Isolda",d:"La historia de amor imposible más grande de la ópera. Musicalmente, cambia la historia."},{t:"Los maestros cantores de Núremberg",d:"Su única comedia. Tres horas de humor y humanidad."},{t:"El vuelo de las valquirias",d:"El fragmento más reconocido de Wagner. Lo escuchaste en Apocalypse Now."}],
-    curiosidad:"Las primeras notas de Tristán e Isolda — el llamado 'acorde de Tristán' — se estudian en todos los conservatorios del mundo porque fueron la primera vez que alguien rompió deliberadamente con 400 años de armonía musical." },
+    curiosidad:"Las primeras notas de Tristán e Isolda, el llamado 'acorde de Tristán', se estudian en todos los conservatorios del mundo porque fueron la primera vez que alguien rompió deliberadamente con 400 años de armonía musical." },
   { id:"tchaikovsky", era:"romantico", eraColor:"#8a2c2c", name:"Piotr Tchaikovsky", life:"1840-1893, Votkinsk, Rusia", tagline:"El maestro ruso de la melodía que no puedes olvidar.",
     bio:"Tchaikovsky fue el primer compositor ruso en ser famoso en todo el mundo. Luchó toda su vida con su orientación sexual (era ilegal en la Rusia zarista) y con episodios de depresión severa. A pesar de eso creó algunos de los momentos más alegres y tiernos de la música clásica. Sus ballets son los más representados en el mundo entero, cada noche, en algún teatro.",
-    obras:[{t:"El lago de los cisnes Op.20",d:"El ballet más famoso del mundo. El tema del cisne lo conoces aunque no sepas que es suyo."},{t:"El cascanueces Op.71",d:"El ballet de Navidad por excelencia. La suite orquestal es perfecta para comenzar."},{t:"Sinfonía n.6 Patética Op.74",d:"Su última obra. Termina en un Adagio que se desvanece como una vida que se apaga. Murió 9 días después."},{t:"Concierto para piano n.1 Op.23",d:"Una de las aperturas más reconocidas de la historia. Esos acordes de piano al inicio — los conoces."}],
+    obras:[{t:"El lago de los cisnes Op.20",d:"El ballet más famoso del mundo. El tema del cisne lo conoces aunque no sepas que es suyo."},{t:"El cascanueces Op.71",d:"El ballet de Navidad por excelencia. La suite orquestal es perfecta para comenzar."},{t:"Sinfonía n.6 Patética Op.74",d:"Su última obra. Termina en un Adagio que se desvanece como una vida que se apaga. Murió 9 días después."},{t:"Concierto para piano n.1 Op.23",d:"Una de las aperturas más reconocidas de la historia. Quizá reconozcas los primeros acordes del piano."}],
     curiosidad:"Tchaikovsky murió 9 días después del estreno de la Sinfonía Patética. Las circunstancias nunca quedaron del todo claras. Algunos historiadores creen que fue suicidio; otros, que fue cólera. El misterio sigue abierto." },
   { id:"haydn", era:"clasico", eraColor:"#2c5f8a", name:"Joseph Haydn", life:"1732-1809, Rohrau, Austria", tagline:"Papá Haydn: el inventor de la sinfonía moderna.",
     bio:"Haydn pasó casi 30 años trabajando para la familia Esterházy, unos nobles húngaros muy ricos con una orquesta privada de primera. Eso le dio algo que pocos compositores tenían: seguridad económica y músicos para experimentar. Con esa libertad inventó la sinfonía moderna, el cuarteto de cuerdas y sentó las bases de todo el período Clásico. Mozart y Beethoven aprendieron directamente de él.",
@@ -840,7 +668,7 @@ var COMPOSITORES = [
     obras:[{t:"Interstellar (BSO 2014)",d:"Órgano de iglesia y orquesta mezclados. Suena al espacio infinito. Ganó el Oscar."},{t:"Time (Inception)",d:"Probablemente la pieza de cine más compartida en redes. Un crescendo de 4 minutos que te aplasta."},{t:"Gladiador (BSO 2000)",d:"Con Lisa Gerrard. Épica y emotiva. Ganó el Oscar."},{t:"Dune (BSO 2021)",d:"Para sonar como otro planeta, inventaron instrumentos completamente nuevos. Ganó el Oscar en 2022."}],
     curiosidad:"Para Dune, Zimmer y su equipo construyeron instrumentos que no existían: cuerdas de metal con arcos especiales, voces humanas procesadas para sonar no humanas. Quería que nadie pudiera identificar de dónde venían los sonidos." },
   { id:"arnalds", era:"neocon", eraColor:"#a0522d", name:"Ólafur Arnalds", life:"1986-, Islandia", tagline:"Islandia en forma de música. Piano, cuerdas y robots.",
-    bio:"Arnalds empezó tocando en bandas de metal y post-rock en Islandia. De ahí pasó a mezclar piano, cuerdas y electrónica ambient para crear algo que suena exactamente como los paisajes volcánicos de su país: vasto, frío y extrañamente bello. En su álbum re:member usó dos pianos robot que reaccionan a lo que él toca en tiempo real — cada concierto suena diferente.",
+    bio:"Arnalds empezó tocando en bandas de metal y post-rock en Islandia. De ahí pasó a mezclar piano, cuerdas y electrónica ambient para crear algo que suena exactamente como los paisajes volcánicos de su país: vasto, frío y extrañamente bello. En su álbum re:member usó dos pianos robot que reaccionan a lo que él toca en tiempo real. Cada concierto suena diferente.",
     obras:[{t:"Near Light",d:"Piano y cuerdas puras. Una de sus piezas más amadas. Perfecta para cuando necesitas calma."},{t:"Near Light / Saman",d:"Con la cantante Arnor Dan. Una de las canciones más bellas que ha producido este género."},{t:"re:member",d:"Álbum donde los pianos robot crean variaciones únicas en tiempo real. Cada escucha es diferente."},{t:"BSO de Broadchurch y Katla",d:"Sus bandas sonoras para series de Netflix son tan buenas como su música de concierto."}],
     curiosidad:"Arnalds y Nils Frahm crearon un proyecto colaborativo donde se enviaban ideas por correo sin saber qué haría el otro. Luego ensamblaban el resultado. Una conversación musical entre dos países." },
   { id:"johannsson", era:"neocon", eraColor:"#a0522d", name:"Johann Johannsson", life:"1969-2018, Reikiavik, Islandia", tagline:"El poeta islandés del cine. Se fue demasiado pronto.",
@@ -854,11 +682,31 @@ function showTab(id, btn) {
   document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("on"); });
   var tab = document.getElementById("t-"+id);
   if(tab) tab.classList.add("on");
-  document.querySelectorAll(".nb").forEach(function(b){ b.classList.remove("on"); });
-  var navBtn = btn || Array.prototype.find.call(document.querySelectorAll(".nb"), function(b){ return (b.getAttribute("onclick")||"").indexOf("'"+id+"'")>=0; });
-  if(navBtn) navBtn.classList.add("on");
-  closeSearch();
-  setTimeout(function(){ if(tab) tab.scrollIntoView({behavior:"smooth",block:"start"}); }, 30);
+  if(location.hash !== "#"+id && (location.hash || id !== "escucha")) history.pushState(null, "", "#"+id);
+  document.querySelectorAll(".nb").forEach(function(button){
+    var current = button.dataset.tab === id;
+    button.classList.toggle("on", current);
+    if(current) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  document.getElementById("section-select").value = id;
+  if (id === 'eras') {
+    const timeline = document.getElementById('h-timeline');
+    const selected = timeline?.querySelector('.active');
+    if (selected && timeline.scrollWidth > timeline.clientWidth) {
+      timeline.scrollLeft += selected.getBoundingClientRect().left - timeline.getBoundingClientRect().left
+        - (timeline.clientWidth - selected.offsetWidth) / 2;
+    }
+  }
+  if(id !== "escucha") document.getElementById("clip").pause();
+  const radio = document.getElementById("station-audio");
+  if (id !== "radio" && radio.hasAttribute("src")) {
+    radio.removeAttribute("src");
+    radio.load();
+  }
+  if(id === "chat") renderGlobalSearch(document.getElementById("global-search").value);
+  else closeSearch();
+  window.scrollTo(0,0);
 }
 
 function showJuego(id, btn) {
@@ -872,7 +720,7 @@ function showJuego(id, btn) {
 function buildNombres() {
   var html = '';
 
-  html += '<p class="nom-intro">Cuando ves el título de una obra clásica por primera vez puede parecer un código imposible: <em>Sinfonía n.°9 en re menor, Op. 125</em>. ¿Qué significa todo eso? En realidad cada parte te dice algo muy concreto — y una vez que entiendes el sistema, cualquier título te habla solo.</p>';
+  html += '<p class="nom-intro">Cuando ves el título de una obra clásica por primera vez puede parecer un código imposible: <em>Sinfonía n.°9 en re menor, Op. 125</em>. ¿Qué significa todo eso? En realidad cada parte te da una pista para entender el título.</p>';
 
   // Ejemplo completo desglosado
   html += '<div class="nom-section"><div class="nom-section-title">Anatomía de un nombre: ejemplo completo</div><div class="nom-section-sub">Tomemos el nombre más famoso de Beethoven y lo desarmamos pieza por pieza.</div>';
@@ -934,14 +782,14 @@ function buildNombres() {
   html += '<div class="nom-section"><div class="nom-section-title">3. Los catálogos: Op., K., BWV y más</div><div class="nom-section-sub">Cada compositor tiene un sistema de numeración diferente. Estos códigos son como el "número de serie" de cada obra, asignados por musicólogos para organizar el catálogo completo del compositor.</div>';
   html += '<div class="nom-cards">';
   var cats = [
-    {badge:"Op.", title:"Opus — el más común", desc:"Del latín 'obra'. Lo usaron Beethoven, Brahms, Chopin, Schubert y la mayoría de los compositores. El número indica el orden en que se publicaron (no siempre en que se compusieron).", ej:"Beethoven Op. 125 = su obra publicada n.° 125"},
-    {badge:"K.", title:"Köchel — catálogo de Mozart", desc:"Ludwig von Köchel catalogó TODAS las obras de Mozart en 1862, décadas después de su muerte. La K seguida de número es el lugar de cada obra en ese catálogo ordenado cronológicamente.", ej:"Mozart K. 331 = obra número 331 en el catálogo Köchel"},
+    {badge:"Op.", title:"Opus, el más común", desc:"Del latín 'obra'. Lo usaron Beethoven, Brahms, Chopin, Schubert y la mayoría de los compositores. El número indica el orden en que se publicaron (no siempre en que se compusieron).", ej:"Beethoven Op. 125 = su obra publicada n.° 125"},
+    {badge:"K.", title:"Köchel, catálogo de Mozart", desc:"Ludwig von Köchel catalogó TODAS las obras de Mozart en 1862, décadas después de su muerte. La K seguida de número es el lugar de cada obra en ese catálogo ordenado cronológicamente.", ej:"Mozart K. 331 = obra número 331 en el catálogo Köchel"},
     {badge:"BWV", title:"Bach-Werke-Verzeichnis", desc:"Significa 'Catálogo de Obras de Bach' en alemán. Creado en 1950 por Wolfgang Schmieder. Bach no numeró sus obras, así que este catálogo las ordena por tipo (cantatas, fugas, suites...).", ej:"Bach BWV 1007 = Suite para cello n.°1"},
-    {badge:"D.", title:"Deutsch — catálogo de Schubert", desc:"Otto Erich Deutsch catalogó las obras de Schubert en 1951. Schubert murió a los 31 años sin organizar su obra, así que Deutsch lo hizo por él.", ej:"Schubert D. 810 = Cuarteto La muerte y la doncella"},
-    {badge:"Hob.", title:"Hoboken — catálogo de Haydn", desc:"Anthony van Hoboken catalogó las obras de Haydn. El número va precedido de la categoría: Hob. I = sinfonías, Hob. XVI = sonatas para piano, Hob. XXI = oratorios.", ej:"Haydn Hob. I:94 = Sinfonía n.°94 La Sorpresa"},
-    {badge:"RV", title:"Ryom-Verzeichnis — catálogo de Vivaldi", desc:"Peter Ryom catalogó las obras de Vivaldi en 1977. Como Vivaldi compuso más de 500 conciertos, este catálogo es esencial para no confundirlos.", ej:"Vivaldi RV 269 = Primavera (de Las Cuatro Estaciones)"},
-    {badge:"WoO", title:"Ohne Opuszahl — sin opus", desc:"Significa 'sin número de opus' en alemán. Se usa para obras de Beethoven que se publicaron sin asignarles un Opus, generalmente piezas menores o póstumas.", ej:"Beethoven WoO 59 = Para Elisa"},
-    {badge:"S.", title:"Searle — catálogo de Liszt", desc:"Humphrey Searle catalogó las obras de Franz Liszt. También se usa la numeración de Raabe (R.) en algunos contextos.", ej:"Liszt S. 178 = Rapsodia Húngara n.°2"},
+    {badge:"D.", title:"Deutsch, catálogo de Schubert", desc:"Otto Erich Deutsch catalogó las obras de Schubert en 1951. Schubert murió a los 31 años sin organizar su obra, así que Deutsch lo hizo por él.", ej:"Schubert D. 810 = Cuarteto La muerte y la doncella"},
+    {badge:"Hob.", title:"Hoboken, catálogo de Haydn", desc:"Anthony van Hoboken catalogó las obras de Haydn. El número va precedido de la categoría: Hob. I = sinfonías, Hob. XVI = sonatas para piano, Hob. XXI = oratorios.", ej:"Haydn Hob. I:94 = Sinfonía n.°94 La Sorpresa"},
+    {badge:"RV", title:"Ryom-Verzeichnis, catálogo de Vivaldi", desc:"Peter Ryom catalogó las obras de Vivaldi en 1977. Como Vivaldi compuso más de 500 conciertos, este catálogo es esencial para no confundirlos.", ej:"Vivaldi RV 269 = Primavera (de Las Cuatro Estaciones)"},
+    {badge:"WoO", title:"Ohne Opuszahl (sin opus)", desc:"Significa 'sin número de opus' en alemán. Se usa para obras de Beethoven que se publicaron sin asignarles un Opus, generalmente piezas menores o póstumas.", ej:"Beethoven WoO 59 = Para Elisa"},
+    {badge:"S.", title:"Searle, catálogo de Liszt", desc:"Humphrey Searle catalogó las obras de Franz Liszt. También se usa la numeración de Raabe (R.) en algunos contextos.", ej:"Liszt S. 178 = Rapsodia Húngara n.°2"},
   ];
   cats.forEach(function(c){
     html += '<div class="nom-card"><div class="nom-card-head"><span class="nom-badge">'+c.badge+'</span><div class="nom-card-title">'+c.title+'</div></div><div class="nom-card-body"><div class="nom-card-desc">'+c.desc+'</div><div class="nom-card-example">'+c.ej+'</div></div></div>';
@@ -979,12 +827,12 @@ function buildNombres() {
   html += '<div class="nom-section"><div class="nom-section-title">5. Los apodos: nombres que no puso el compositor</div><div class="nom-section-sub">Muchas obras tienen apodos famosos que NO fueron elegidos por el compositor. Los pusieron editores, críticos o el público porque describían algo de la música. El compositor a veces los aceptó; otras, los detestó.</div>';
   html += '<div class="nom-cards">';
   var apodos = [
-    {badge:"Apodo del editor", title:"Claro de luna — Beethoven", desc:"Beethoven llamó a esta sonata solo Op. 27 n.°2. El apodo Claro de luna lo inventó el crítico Ludwig Rellstab en 1832, 5 años después de la muerte de Beethoven, comparando el 1er movimiento con el reflejo de la luna en el lago de Lucerna."},
-    {badge:"Apodo descriptivo", title:"La Trucha — Schubert", desc:"El Quinteto en la mayor D.667 recibe este nombre porque el 4to movimiento usa el tema de un lied que Schubert había compuesto antes: Die Forelle (La trucha). El apodo es completamente descriptivo y correcto."},
-    {badge:"Apodo del compositor", title:"La Sorpresa — Haydn", desc:"Haydn SÍ eligió este apodo. En el 2do movimiento de la Sinfonía n.°94 hay un golpe de timbal fortísimo en medio de un pasaje suave. Haydn lo puso deliberadamente para despertar a los que dormitaban en el concierto."},
-    {badge:"Apodo geográfico", title:"Italiana / Escocesa / Inglesa — Mendelssohn", desc:"Mendelssohn viajó por Europa y sus sinfonías llevan apodos de los lugares que lo inspiraron: la n.°4 es la Italiana (por Roma), la n.°3 la Escocesa (por Edimburgo). Él los aprobó parcialmente."},
-    {badge:"Apodo narrativo", title:"La muerte y la doncella — Schubert", desc:"El Cuarteto D.810 toma su nombre del lied Der Tod und das Mädchen que Schubert había compuesto antes. El 2do movimiento usa ese tema como base para sus variaciones. El título describe perfectamente el carácter de la obra."},
-    {badge:"Apodo impuesto", title:"Patética — Beethoven", desc:"A diferencia de otros casos, Beethoven SÍ eligió el título Patética (Gran Sonata Patética Op.13), usando patético en su sentido original griego: que despierta emociones y pasión, no lástima. Pero hoy mucha gente lo malinterpreta."},
+    {badge:"Apodo del editor", title:"Claro de luna · Beethoven", desc:"Beethoven llamó a esta sonata solo Op. 27 n.°2. El apodo Claro de luna lo inventó el crítico Ludwig Rellstab en 1832, 5 años después de la muerte de Beethoven, comparando el 1er movimiento con el reflejo de la luna en el lago de Lucerna."},
+    {badge:"Apodo descriptivo", title:"La Trucha · Schubert", desc:"El Quinteto en la mayor D.667 recibe este nombre porque el 4to movimiento usa el tema de un lied que Schubert había compuesto antes: Die Forelle (La trucha). El apodo es completamente descriptivo y correcto."},
+    {badge:"Apodo del compositor", title:"La Sorpresa · Haydn", desc:"Haydn SÍ eligió este apodo. En el 2do movimiento de la Sinfonía n.°94 hay un golpe de timbal fortísimo en medio de un pasaje suave. Haydn lo puso deliberadamente para despertar a los que dormitaban en el concierto."},
+    {badge:"Apodo geográfico", title:"Italiana / Escocesa / Inglesa · Mendelssohn", desc:"Mendelssohn viajó por Europa y sus sinfonías llevan apodos de los lugares que lo inspiraron: la n.°4 es la Italiana (por Roma), la n.°3 la Escocesa (por Edimburgo). Él los aprobó parcialmente."},
+    {badge:"Apodo narrativo", title:"La muerte y la doncella · Schubert", desc:"El Cuarteto D.810 toma su nombre del lied Der Tod und das Mädchen que Schubert había compuesto antes. El 2do movimiento usa ese tema como base para sus variaciones. El título describe perfectamente el carácter de la obra."},
+    {badge:"Apodo impuesto", title:"Patética · Beethoven", desc:"A diferencia de otros casos, Beethoven SÍ eligió el título Patética (Gran Sonata Patética Op.13), usando patético en su sentido original griego: que despierta emociones y pasión, no lástima. Pero hoy mucha gente lo malinterpreta."},
   ];
   apodos.forEach(function(a){
     html += '<div class="nom-card"><div class="nom-card-head"><span class="nom-badge">'+a.badge+'</span><div class="nom-card-title">'+a.title+'</div></div><div class="nom-card-body"><div class="nom-card-desc">'+a.desc+'</div></div></div>';
@@ -995,11 +843,11 @@ function buildNombres() {
 
   // GUÍA RÁPIDA
   html += '<div class="nom-section"><div class="nom-section-title">6. Guía rápida para leer cualquier título</div>';
-  html += '<div class="tip-box"><strong>Paso 1 — La forma:</strong> La primera palabra dice QUÉ es (Sinfonía, Concierto, Sonata, Nocturno...). Ya sabes el formato, la instrumentación y aproximadamente cuánto dura.</div>';
-  html += '<div class="tip-box"><strong>Paso 2 — El número:</strong> n.°5, n.°40, n.°9... Simplemente cuántas había compuesto antes de ésta. No implica que la n.°9 sea mejor que la n.°1.</div>';
-  html += '<div class="tip-box"><strong>Paso 3 — La tonalidad:</strong> do mayor / re menor / sol sostenido... Te da el color emocional. Mayor = más claro. Menor = más oscuro. El nombre del tono (do, re, mi...) es el "centro de gravedad" de la música.</div>';
-  html += '<div class="tip-box"><strong>Paso 4 — El catálogo:</strong> Op., K., BWV., D., RV... Solo es el número en el catálogo oficial del compositor. Sirve para identificar exactamente la obra cuando hay varias con el mismo nombre.</div>';
-  html += '<div class="tip-box"><strong>Paso 5 — El apodo:</strong> Si tiene un apodo (Claro de luna, La Trucha, Del Nuevo Mundo...) es una pista descriptiva. Pero recuerda que muchos apodos no los eligió el compositor.</div>';
+  html += '<div class="tip-box"><strong>Paso 1. La forma:</strong> La primera palabra dice QUÉ es (Sinfonía, Concierto, Sonata, Nocturno...). Ya sabes el formato, la instrumentación y aproximadamente cuánto dura.</div>';
+  html += '<div class="tip-box"><strong>Paso 2. El número:</strong> n.°5, n.°40, n.°9... Simplemente cuántas había compuesto antes de ésta. No implica que la n.°9 sea mejor que la n.°1.</div>';
+  html += '<div class="tip-box"><strong>Paso 3. La tonalidad:</strong> do mayor / re menor / sol sostenido... Te da el color emocional. Mayor = más claro. Menor = más oscuro. El nombre del tono (do, re, mi...) es el "centro de gravedad" de la música.</div>';
+  html += '<div class="tip-box"><strong>Paso 4. El catálogo:</strong> Op., K., BWV., D., RV... Solo es el número en el catálogo oficial del compositor. Sirve para identificar exactamente la obra cuando hay varias con el mismo nombre.</div>';
+  html += '<div class="tip-box"><strong>Paso 5. El apodo:</strong> Si tiene un apodo (Claro de luna, La Trucha, Del Nuevo Mundo...) es una pista descriptiva. Pero recuerda que muchos apodos no los eligió el compositor.</div>';
   html += '</div>';
 
   document.getElementById("nombres-content").innerHTML = html;
@@ -1008,7 +856,7 @@ function buildNombres() {
 function buildFormas() {
   var g = document.getElementById("fg");
   g.innerHTML = FORMAS.map(function(f){
-    return '<div class="fc" id="f-'+f.id+'" onclick="selForma(\''+f.id+'\')"><div class="fc-name">'+f.name+'</div><div class="fc-sub">'+f.sub+'</div></div>';
+    return '<div class="fc" role="button" tabindex="0" id="f-'+f.id+'" onclick="selForma(\''+f.id+'\')"><div class="fc-name">'+f.name+'</div><div class="fc-sub">'+f.sub+'</div></div>';
   }).join("");
   selForma("sinfonia");
 }
@@ -1049,7 +897,7 @@ function buildCompositores() {
     {id:"clasico",label:"Cl&#225;sico"},
     {id:"romantico",label:"Rom&#225;ntico"},
     {id:"moderno",label:"Moderno"},
-    {id:"neocon",label:"Neofl&#225;sico / Hoy"}
+    {id:"neocon",label:"Neocl&#225;sico / Hoy"}
   ];
   document.getElementById("cf").innerHTML = eras.map(function(e){
     return '<button class="cfbtn'+(e.id==="todos"?" on":"")+'" onclick="filtrarComp(\''+e.id+'\',this)">'+e.label+'</button>';
@@ -1070,9 +918,9 @@ function filtrarComp(era, btn) {
 
 function renderComp() {
   var lista = eraFiltro==="todos" ? COMPOSITORES : COMPOSITORES.filter(function(c){ return c.era===eraFiltro; });
-  var eraName = {"medieval":"Medieval","renac":"Renacimiento","barroco":"Barroco","clasico":"Cl\xE1sico","romantico":"Rom\xE1ntico","moderno":"Moderno","neocon":"Neofl\xE1sico"};
+  var eraName = {"medieval":"Medieval","renac":"Renacimiento","barroco":"Barroco","clasico":"Cl\xE1sico","romantico":"Rom\xE1ntico","moderno":"Moderno","neocon":"Neocl\xE1sico"};
   document.getElementById("cg").innerHTML = lista.map(function(c){
-    return '<div class="comp-card" id="cc-'+c.id+'" onclick="selComp(\''+c.id+'\')"><div class="comp-era-label"><span class="comp-era-dot" style="background:'+c.eraColor+'"></span>'+(eraName[c.era]||c.era)+'</div><div class="comp-name">'+c.name+'</div><div class="comp-life">'+c.life+'</div><div class="comp-tagline">'+c.tagline+'</div></div>';
+    return '<div class="comp-card" role="button" tabindex="0" id="cc-'+c.id+'" onclick="selComp(\''+c.id+'\')"><div class="comp-era-label"><span class="comp-era-dot" style="background:'+c.eraColor+'"></span>'+(eraName[c.era]||c.era)+'</div><div class="comp-name">'+c.name+'</div><div class="comp-life">'+c.life+'</div><div class="comp-tagline">'+c.tagline+'</div></div>';
   }).join("");
 }
 
@@ -1093,7 +941,7 @@ function selComp(id) {
   var cd = document.getElementById("cd");
   cd.style.display = "block";
   cd.classList.add("on");
-  var eraName = {"medieval":"Medieval","renac":"Renacimiento","barroco":"Barroco","clasico":"Cl\xE1sico","romantico":"Rom\xE1ntico","moderno":"Moderno","neocon":"Neofl\xE1sico / Hoy"};
+  var eraName = {"medieval":"Medieval","renac":"Renacimiento","barroco":"Barroco","clasico":"Cl\xE1sico","romantico":"Rom\xE1ntico","moderno":"Moderno","neocon":"Neocl\xE1sico / Hoy"};
   var obras = c.obras.map(function(o){ return '<div class="cd-obra"><strong>'+o.t+'</strong><span>'+o.d+'</span></div>'; }).join("");
   cd.innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><div class="cd-name">'+c.name+'</div><div class="cd-sub">'+c.life+' &middot; '+(eraName[c.era]||c.era)+'</div></div><button class="save-btn" onclick="event.stopPropagation();saveFavorite(&#39;Compositor&#39;,&#39;'+esc(c.name)+'&#39;,&#39;'+esc(c.tagline)+'&#39;)">♡ Guardar</button></div><p class="cd-bio">'+c.bio+'</p><div class="cd-obras-label">Obras imprescindibles</div><div class="cd-obras">'+obras+'</div><div class="cd-curiosidad">&#10022; '+c.curiosidad+'</div>';
   cd.scrollIntoView({behavior:"smooth",block:"start"});
@@ -1104,11 +952,12 @@ var chatHist = [];
 function addMsg(who, txt, typing) {
   var c = document.getElementById("msgs");
   var d = document.createElement("div");
+  if(who === "user" || (who === "ai" && !["No pude responder en este momento.","Error de conexión. Verifica tu internet e intenta de nuevo."].includes(txt))) d.setAttribute("data-verbatim", "");
   d.className = "msg " + (who==="ai" ? "ai" : "u");
   if(typing) {
     d.innerHTML = '<div class="av ai">&#9833;</div><div class="bub"><span class="typing-dot">&#9679;</span> <span class="typing-dot" style="animation-delay:.2s">&#9679;</span> <span class="typing-dot" style="animation-delay:.4s">&#9679;</span></div>';
   } else {
-    d.innerHTML = '<div class="av '+(who==="ai"?"ai":"u")+'">'+(who==="ai"?"&#9833;":"P")+'</div><div class="bub">'+txt.replace(/\n/g,"<br>")+'</div>';
+    d.innerHTML = '<div class="av '+(who==="ai"?"ai":"u")+'">'+(who==="ai"?"&#9833;":"P")+'</div><div class="bub">'+escapeHtml(txt).replace(/\n/g,"<br>")+'</div>';
   }
   c.appendChild(d);
   c.scrollTop = c.scrollHeight;
@@ -1130,7 +979,7 @@ function sendMsg() {
     body:JSON.stringify({
       model:"claude-sonnet-4-20250514",
       max_tokens:1000,
-      system:"Eres un guía apasionado y erudito de música clásica occidental. Respondes SIEMPRE en español mexicano, de forma clara y accesible. Explicas términos técnicos con analogías. Incluyes datos curiosos o emotivos. Máximo 4 párrafos por respuesta.",
+      system:document.documentElement.lang === "en" ? "You are a classical music guide. Answer in clear English, in up to four paragraphs." : "Eres un guía apasionado y erudito de música clásica occidental. Respondes SIEMPRE en español mexicano, de forma clara y accesible. Explicas términos técnicos con analogías. Incluyes datos curiosos o emotivos. Máximo 4 párrafos por respuesta.",
       messages:chatHist
     })
   }).then(function(r){ return r.json(); }).then(function(data){
@@ -1166,63 +1015,65 @@ function buildTimeline() {
     moderno:"Ruptura tonal, impresionismo, atonalismo, neoclasicismo y minimalismo temprano.",
     neocon:"Streaming, cine, ambient, minimalismo emocional y nuevos p&#250;blicos."
   };
-  var html = '';
-  html += '<section class="timeline-hero"><div><div class="section-kicker">L&#237;nea del tiempo</div><h2>Eras musicales</h2><p>Ahora se lee de izquierda a derecha, como una ruta. Haz clic en una era para ver sus detalles sin que la pantalla se llene de puntos repetidos.</p></div><button class="hero-btn primary" onclick="expandAllEras()"><strong>Ver / ocultar todo</strong><span>Abre todas las eras</span></button></section>';
+  var html = '<section class="timeline-hero"><div><h2>Eras musicales</h2><p>Elige una época para conocer sus sonidos, sus compositores y algunas obras por las que empezar.</p></div><button class="hero-btn" id="eras-expand" aria-expanded="false" onclick="expandAllEras()">Ver todas las épocas</button></section>';
   html += '<div class="horizontal-timeline" id="h-timeline">';
-  ERAS.forEach(function(e, i) {
-    html += '<button class="h-era" id="tl-'+e.id+'" onclick="toggleTl(\''+e.id+'\')">';
-    html += '<span class="h-era-dot" style="background:'+e.c+'"></span>';
-    html += '<span class="h-era-name">'+eraNames[e.id]+'</span>';
-    html += '<span class="h-era-years">'+eraYears[e.id]+'</span>';
-    html += '<span class="h-era-fact">'+eraFacts[e.id]+'</span>';
-    html += '</button>';
+  ERAS.forEach(function(e) {
+    html += `<button class="h-era" id="tl-${e.id}" aria-controls="tld-${e.id}" aria-expanded="false" onclick="toggleTl('${e.id}')">
+      <span class="era-ruler" aria-hidden="true"></span>
+      <span class="h-era-years">${eraYears[e.id]}</span>
+      <span class="h-era-name">${eraNames[e.id].split(' / ')[0]}</span>
+    </button>`;
   });
-  html += '</div>';
-  html += '<div class="era-detail-stack">';
-  ERAS.forEach(function(e){
-    html += '<article class="era-detail-card" id="tld-'+e.id+'">';
-    html += buildTlCard(e, eraNames, eraYears, eraFacts);
-    html += '</article>';
+  html += '</div><div class="era-detail-stack">';
+  ERAS.forEach(function(e) {
+    html += `<article class="era-detail-card" id="tld-${e.id}" aria-labelledby="era-title-${e.id}">${buildTlCard(e, eraNames, eraYears, eraFacts)}</article>`;
   });
-  html += '</div>';
-  var target = document.getElementById("eras-timeline-content");
-  if(target) target.innerHTML = html;
+  document.getElementById('eras-timeline-content').innerHTML = html + '</div>';
   toggleTl('barroco');
 }
 
 function buildTlCard(e, eraNames, eraYears, eraFacts) {
-  var h = '';
-  h += '<div class="era-detail-head">';
-  h += '<div><div class="section-kicker" style="color:'+e.c+'">'+eraYears[e.id]+'</div><h3>'+eraNames[e.id]+'</h3></div>';
-  h += '<button class="save-btn" onclick="event.stopPropagation();saveFavorite(\'Era\',\''+esc(eraNames[e.id].replace(/<[^>]*>/g,''))+'\',\''+esc(eraFacts[e.id])+'\')">♡ Guardar</button>';
-  h += '</div>';
-  h += '<p class="era-detail-desc">'+e.desc+'</p>';
-  h += '<div class="era-detail-grid">';
-  h += '<div><div class="lbl">Caracter&#237;sticas</div><div class="ep-tags">';
-  e.caract.forEach(function(c){ h += '<span class="etag">'+c+'</span>'; });
-  h += '</div></div>';
-  h += '<div><div class="lbl">Compositores clave</div><div class="era-mini-composers">';
-  e.comp.forEach(function(c) {
-    h += '<div class="era-mini-card"><div><div class="cc-name">'+c.n+'</div><div class="cc-years">'+c.y+'</div></div><div class="cc-links">';
-    if(c.yt) h += '<a class="cc-link yt" href="'+c.yt+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">&#9654; Buscar YT</a>';
-    h += '</div><p>'+c.note+'</p></div>';
-  });
-  h += '</div></div></div>';
-  return h;
+  var traits = e.caract.map(function(text) { return '<li>'+text+'</li>'; }).join('');
+  var composers = e.comp.map(function(c) {
+    return `<div class="era-mini-card"><div class="era-composer-head"><h5 class="cc-name">${c.n}</h5><span class="cc-years">${c.y}</span></div>
+      <p>${c.note}</p>
+      ${c.yt ? `<a class="cc-link yt" href="${c.yt}" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Buscar en YouTube</a>` : ''}
+    </div>`;
+  }).join('');
+  return `<header class="era-detail-head"><h3 id="era-title-${e.id}">${eraNames[e.id].split(' / ')[0]}</h3><span class="era-date">${eraYears[e.id]}</span></header>
+    <div class="era-detail-grid">
+      <div><p class="era-detail-desc">${e.desc}</p>
+        <h4 class="lbl">Cómo suena</h4><ul class="ep-tags">${traits}</ul>
+        <button class="save-btn" onclick="saveFavorite('Era','${esc(eraNames[e.id])}','${esc(eraFacts[e.id])}')">♡ Guardar</button>
+      </div>
+      <div class="era-mini-composers"><h4 class="lbl">Compositores clave</h4>${composers}</div>
+    </div>`;
 }
 
-function expandAllEras(){
-  var anyClosed = Array.prototype.some.call(document.querySelectorAll('.era-detail-card'), function(x){return !x.classList.contains('on');});
-  document.querySelectorAll('.era-detail-card').forEach(function(x){x.classList.toggle('on', anyClosed);});
-  document.querySelectorAll('.h-era').forEach(function(x){x.classList.toggle('active', anyClosed);});
+function setEraOpen(e, open) {
+  var button = document.getElementById('tl-'+e.id);
+  button.classList.toggle('active', open);
+  button.setAttribute('aria-expanded', String(open));
+  document.getElementById('tld-'+e.id).classList.toggle('on', open);
+}
+
+function setExpandLabel(expanded) {
+  var button = document.getElementById('eras-expand');
+  button.setAttribute('aria-expanded', String(expanded));
+  button.textContent = expanded ? 'Ocultar todas las épocas' : 'Ver todas las épocas';
+}
+
+function expandAllEras() {
+  var open = document.getElementById('eras-expand').getAttribute('aria-expanded') !== 'true';
+  ERAS.forEach(function(e) { setEraOpen(e, open); });
+  setExpandLabel(open);
 }
 
 function toggleTl(id) {
-  var card = document.getElementById("tl-"+id);
-  var detail = document.getElementById("tld-"+id);
-  if(card) card.classList.toggle("active");
-  if(detail) detail.classList.toggle("on");
-  if(detail && detail.classList.contains("on")) detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+  var visible = document.querySelectorAll('.era-detail-card.on');
+  var close = visible.length === 1 && visible[0].id === 'tld-'+id;
+  ERAS.forEach(function(e) { setEraOpen(e, !close && e.id === id); });
+  setExpandLabel(false);
 }
 
 /* ══ MAPA ══ */
@@ -1270,7 +1121,7 @@ function buildMapa() {
     ]}
   ];
   window._mapaData = paises;
-  var html = '<section class="mapa-redesign"><div class="timeline-hero"><div><div class="section-kicker">Mapa musical</div><h2>Europa como red de estilos</h2><p>En lugar de un mapa geogr&#225;fico r&#237;gido, esta vista agrupa centros musicales. Es m&#225;s limpio y ayuda a entender qu&#233; sonido se asocia con cada regi&#243;n.</p></div></div>';
+  var html = '<section class="mapa-redesign"><div class="timeline-hero"><div><div class="section-kicker">Mapa musical</div><h2>Europa como red de estilos</h2><p>Selecciona una regi&#243;n para descubrir qu&#233; compositores nacieron o trabajaron all&#237;.</p></div></div>';
   html += '<div class="region-grid">';
   paises.forEach(function(p,i){
     html += '<button class="region-card '+(i===0?'active':'')+'" id="region-'+p.id+'" onclick="selPais(\''+p.id+'\')" style="--accent:'+p.accent+'">';
@@ -1336,7 +1187,7 @@ function renderQuiz() {
     return;
   }
   var p = quizPreguntas[quizOrden[quizIdx]];
-  var html='<div class="quiz-header"><div style="font-family:Cormorant Garamond,serif;font-size:20px;font-weight:600">Quiz de música clásica</div><div class="quiz-score">Puntaje: <strong>'+quizScore+'</strong> / '+quizOrden.length+'</div></div>';
+  var html='<div class="quiz-header"><div style="font-family:var(--display);font-size:20px;font-weight:600">Quiz de música clásica</div><div class="quiz-score">Puntaje: <strong>'+quizScore+'</strong> / '+quizOrden.length+'</div></div>';
   html+='<div class="quiz-progress"><div class="quiz-bar" style="width:'+(quizIdx/quizOrden.length*100)+'%"></div></div>';
   html+='<div class="quiz-q"><div class="quiz-q-num">Pregunta '+(quizIdx+1)+' de '+quizOrden.length+'</div>';
   html+='<div class="quiz-q-text">'+p.q+'</div>';
@@ -1386,7 +1237,7 @@ function getPistas(c){
     "Viví en el período " + {barroco:"Barroco (1600-1750)",clasico:"Clásico (1750-1820)",romantico:"Romántico (1820-1900)",moderno:"Moderno (s. XX)",neocon:"Contemporáneo (1990-hoy)"}[c.era],
     "Una de mis obras más conocidas es: " + c.obras[0].t,
     c.bio.substring(0,120)+"...",
-    "También compuúse: " + c.obras[1].t,
+    "También compuse: " + c.obras[1].t,
     "Dato curioso: " + c.curiosidad.substring(0,120)+"...",
   ];
 }
@@ -1402,12 +1253,12 @@ function renderAdivina(){
 
   var html='<div class="ad-wrap">';
   html+='<div class="ad-score">Compositor '+(adivIdx+1)+' de '+adivComp.length+' &nbsp;|&nbsp; Aciertos: <strong>'+adivScore+'</strong></div>';
-  html+='<h2 style="font-family:Cormorant Garamond,serif;font-size:22px;font-weight:600;margin-bottom:.25rem;text-align:center">¿Quién soy?</h2>';
-  html+='<p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:1.25rem">Adivina el compositor con las pistas. Menos pistas usadas = más puntos.</p>';
+  html+='<h2 style="font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:.25rem;text-align:center">¿Quién soy?</h2>';
+  html+='<p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:1.25rem">Adivina quién es. Si necesitas ayuda, puedes revelar otra pista.</p>';
   html+='<div class="ad-pistas" id="ad-pistas">';
   html+='<div class="ad-pista"><div class="ad-pista-n">1</div><div class="ad-pista-txt">'+pistas[0]+'</div></div>';
   for(var i=1;i<pistas.length;i++){
-    html+='<div class="ad-pista-hidden" id="adph-'+i+'"><span style="margin-right:.5rem">&#128274;</span> Pista '+(i+1)+' (oculta)</div>';
+    html+='<div class="ad-pista-hidden" id="adph-'+i+'"><span style="margin-right:.5rem">◇</span> Pista '+(i+1)+' (oculta)</div>';
   }
   html+='</div>';
   html+='<div class="ad-result" id="ad-result"></div>';
@@ -1415,7 +1266,7 @@ function renderAdivina(){
   html+='<input class="ad-input" id="ad-inp" placeholder="Escribe el nombre del compositor..." onkeydown="if(event.keyCode===13)checkAdivina()"/>';
   html+='<button class="ad-btn" onclick="checkAdivina()">Adivinar</button>';
   html+='</div>';
-  html+='<div style="text-align:center"><button class="ad-btn-hint" onclick="mostrarPista()">&#128161; Ver pista ('+(pistas.length-adivPistaActual)+' restantes)</button></div>';
+  html+='<div style="text-align:center"><button class="ad-btn-hint" onclick="mostrarPista()">✦ Ver pista ('+(pistas.length-adivPistaActual)+' restantes)</button></div>';
   html+='<button class="ad-next on" id="ad-skip" onclick="saltarAdivina()" style="background:none;border:1px solid var(--border);color:var(--muted);font-size:12px;padding:.4rem 1rem;display:block;margin:.75rem auto">Saltar este compositor</button>';
   html+='<button class="ad-next" id="ad-next-btn" onclick="nextAdivina()">Siguiente →</button>';
   html+='</div>';
@@ -1436,6 +1287,9 @@ function mostrarPista(){
     ph.parentNode.replaceChild(nuevo,ph);
   }
   adivPistaActual++;
+  var hintButton=document.querySelector(".ad-btn-hint");
+  hintButton.textContent="✦ Ver pista ("+(pistas.length-adivPistaActual)+" restantes)";
+  hintButton.disabled=adivPistaActual>=pistas.length;
 }
 
 function checkAdivina(){
@@ -1497,7 +1351,7 @@ var pzPuzzles = [
   {titulo:"Sonata para piano n.°14 en do sostenido menor, Op. 27 n.°2",comp:"Ludwig van Beethoven",partes:[
     {label:"Forma",val:"Sonata para piano",exp:"Obra íntima para piano solo"},
     {label:"Número",val:"n.°14",exp:"Su decimocuarta sonata para piano"},
-    {label:"Tonalidad",val:"en do sostenido menor",exp:"Oscuro y melancólico — el Claro de luna"},
+    {label:"Tonalidad",val:"en do sostenido menor",exp:"Oscuro y melancólico, como en Claro de luna"},
     {label:"Catálogo",val:"Op. 27 n.°2",exp:"Opus 27, segunda de dos sonatas de ese grupo"},
   ]},
   {titulo:"Sinfonía n.°5 en do menor, Op. 67",comp:"Ludwig van Beethoven",partes:[
@@ -1533,13 +1387,13 @@ function renderPuzzle(){
 
   var html='<div class="pz-wrap">';
   html+='<div class="pz-score">Puzzle '+(pzIdx+1)+' de '+pzPuzzles.length+' &nbsp;|&nbsp; Aciertos: <strong>'+pzScore+'</strong></div>';
-  html+='<h2 style="font-family:Cormorant Garamond,serif;font-size:20px;font-weight:600;margin-bottom:.25rem;text-align:center">Arma el nombre de la obra</h2>';
+  html+='<h2 style="font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:.25rem;text-align:center">Arma el nombre de la obra</h2>';
   html+='<p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:1rem">Toca las piezas en el orden correcto para formar el nombre completo.</p>';
   html+='<div style="text-align:center;font-size:13px;color:var(--muted);margin-bottom:.5rem">Compositor: <strong style="color:var(--ink)">'+p.comp+'</strong></div>';
   html+='<div class="pz-slots" id="pz-slots"><span style="color:var(--muted);font-size:13px">Toca las piezas abajo para armarlas aquí</span></div>';
   html+='<div class="pz-pieces" id="pz-pieces">';
   allPieces.forEach(function(piece,i){
-    html+='<div class="pz-piece" id="pzp-'+i+'" data-pidx="'+i+'" data-pval="'+piece.replace(/"/g,"&quot;")+'" onclick="togglePiece2(this)">'+piece+'</div>';
+    html+='<button class="pz-piece" id="pzp-'+i+'" data-pidx="'+i+'" data-pval="'+piece.replace(/"/g,"&quot;")+'" onclick="togglePiece2(this)">'+piece+'</button>';
   });
   html+='</div>';
   html+='<div class="pz-result" id="pz-result"></div>';
@@ -1562,6 +1416,7 @@ function togglePiece(idx, val, el){
   if(!el||el.classList.contains("used")) return;
   // add to slots
   pzSlots.push({idx:idx,val:val});
+  el.disabled=true;
   el.classList.add("used");
   renderSlots();
 }
@@ -1573,14 +1428,14 @@ function renderSlots(){
     return;
   }
   sc.innerHTML=pzSlots.map(function(s,i){
-    return '<div class="pz-slot" onclick="removePzSlot('+i+')">'+s.val+' <span style="font-size:10px;color:var(--muted)">✕</span></div>';
+    return '<button class="pz-slot" onclick="removePzSlot('+i+')">'+s.val+' <span style="font-size:10px;color:var(--muted)">✕</span></button>';
   }).join("");
 }
 
 function removePzSlot(i){
   var s=pzSlots[i];
   var el=document.getElementById("pzp-"+s.idx);
-  if(el) el.classList.remove("used");
+  if(el) {el.classList.remove("used");el.disabled=false;}
   pzSlots.splice(i,1);
   renderSlots();
 }
@@ -1589,15 +1444,14 @@ function checkPuzzle(){
   var p=window._pzCurrent;
   var correctVals=p.partes.map(function(pt){return pt.val;});
   var myVals=pzSlots.map(function(s){return s.val;});
-  // Check if all correct values present (order flexible)
-  var allCorrect=correctVals.every(function(v){return myVals.indexOf(v)>=0;});
-  var noExtra=myVals.every(function(v){return correctVals.indexOf(v)>=0;});
-  var ok=allCorrect&&noExtra&&myVals.length===correctVals.length;
+  // El título se construye en el orden que indican las instrucciones.
+  var ok=myVals.length===correctVals.length && correctVals.every(function(v,i){return v===myVals[i];});
   var res=document.getElementById("pz-result");
   var exp=document.getElementById("pz-explain");
   res.className="pz-result on "+(ok?"ok":"fail");
   res.innerHTML=ok?"&#10003; ¡Correcto! El nombre completo es: <strong>"+p.titulo+"</strong>":"&#10007; No es correcto. El nombre correcto es: <strong>"+p.titulo+"</strong>";
   if(ok) pzScore++;
+  document.querySelectorAll(".pz-piece,.pz-slot,.pz-check").forEach(b=>b.disabled=true);
   // Show explanation
   exp.className="pz-explain on";
   exp.innerHTML='<div style="font-size:13px;color:var(--muted);margin-bottom:.6rem">Así se lee cada parte del nombre:</div><div class="pz-explain-grid">'+
@@ -1614,7 +1468,7 @@ function nextPuzzle(){pzIdx++;renderPuzzle();}
 /* ===== FUNCIONES NUEVAS: BUSCADOR, FAVORITOS, TEMA, SORPRESA ===== */
 function esc(x){ return String(x||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function getFavs(){ try{return JSON.parse(localStorage.getItem("claveFavs")||"[]");}catch(e){return [];} }
-function setFavs(f){ localStorage.setItem("claveFavs",JSON.stringify(f)); updateFavCount(); renderFavs(); }
+function setFavs(f){ localStorage.setItem("claveFavs",JSON.stringify(f)); updateFavCount(); renderFavs(); document.dispatchEvent(new Event("collectionchange")); }
 function saveFavorite(type,title,desc){
   var f=getFavs();
   var key=type+":"+title;
@@ -1624,53 +1478,107 @@ function saveFavorite(type,title,desc){
   setFavs(f);
 }
 function updateFavCount(){ var el=document.getElementById("fav-count"); if(el) el.textContent=getFavs().length; }
-function toggleFavs(){ var d=document.getElementById("fav-drawer"); if(!d)return; d.classList.toggle("on"); renderFavs(); }
+function openLibrary(){
+  renderFavs();
+  document.getElementById("collection").showModal();
+}
 function renderFavs(){
-  var box=document.getElementById("fav-list"); if(!box)return;
-  var f=getFavs();
-  if(!f.length){ box.innerHTML='<div class="fav-empty">Todavía no guardas nada. Usa el buscador o abre un compositor y toca “Guardar”.</div>'; return; }
-  box.innerHTML=f.map(function(x){return '<div class="fav-item"><div class="fav-item-row"><div><div class="fav-item-type">'+x.type+'</div><div class="fav-item-title">'+x.title+'</div><div class="search-desc">'+(x.desc||'')+'</div></div><button class="save-btn saved" onclick="saveFavorite(\''+esc(x.type)+'\',\''+esc(x.title)+'\',\''+esc(x.desc)+'\')">Quitar</button></div></div>';}).join('');
+  var box = document.getElementById("fav-list");
+  if(!box) return;
+  box.replaceChildren();
+  var favorites = getFavs();
+  if(!favorites.length){
+    box.textContent = "Aquí aparecerán las obras, eras y compositores que guardes.";
+    return;
+  }
+  favorites.forEach(function(item){
+    var row = document.createElement("div");
+    row.className = "collection-row";
+    var info = document.createElement("div");
+    var kind = document.createElement("small");
+    kind.textContent = item.type;
+    var title = document.createElement("strong");
+    title.textContent = item.title;
+    info.append(kind, title);
+    var remove = document.createElement("button");
+    remove.className = "text-action";
+    remove.textContent = "Quitar";
+    remove.setAttribute("aria-label", "Quitar " + item.title);
+    remove.onclick = function(){ saveFavorite(item.type,item.title,item.desc); document.querySelector("#fav-list button, #collection .close-dialog")?.focus(); };
+    row.append(info, remove);
+    box.append(row);
+  });
 }
 function toggleTheme(){
-  document.body.classList.toggle("dark");
-  localStorage.setItem("claveTheme", document.body.classList.contains("dark")?"dark":"light");
+  var dark = document.body.classList.toggle("dark");
+  localStorage.setItem("claveTheme", dark?"dark":"light");
+  updateThemeButton();
+}
+function updateThemeButton(){
+  var button = document.getElementById("theme-switch");
+  var label = document.body.classList.contains("dark") ? "Activar modo claro" : "Activar modo oscuro";
+  button.setAttribute("aria-label", label);
+  button.title = label;
 }
 function buildSearchIndex(){
   var items=[];
   ERAS.forEach(function(e){ items.push({type:"Era",title:e.name,desc:e.years+" · "+e.desc.slice(0,120)+"...",tab:"eras",id:e.id}); });
   FORMAS.forEach(function(f){ items.push({type:"Forma",title:f.name,desc:f.sub+" · "+f.desc.slice(0,120)+"...",tab:"formas",id:f.id}); (f.ejemplos||[]).forEach(function(o){items.push({type:"Obra",title:o.t,desc:o.d,tab:"formas",id:f.id});}); });
-  COMPOSITORES.forEach(function(c){ items.push({type:"Compositor",title:c.name,desc:c.life+" · "+c.tagline,tab:"compositores",id:c.id}); (c.obras||[]).forEach(function(o){items.push({type:"Obra",title:o.t+" — "+c.name,desc:o.d,tab:"compositores",id:c.id});}); });
+  COMPOSITORES.forEach(function(c){ items.push({type:"Compositor",title:c.name,desc:c.life+" · "+c.tagline,tab:"compositores",id:c.id}); (c.obras||[]).forEach(function(o){items.push({type:"Obra",title:o.t+" · "+c.name,desc:o.d,tab:"compositores",id:c.id});}); });
   window._searchIndex=items;
 }
-function renderGlobalSearch(q){
-  q=(q||"").trim().toLowerCase();
-  var panel=document.getElementById("search-panel"); if(!panel)return;
-  if(!q){ closeSearch(); return; }
-  var res=(window._searchIndex||[]).filter(function(x){return (x.title+" "+x.desc+" "+x.type).toLowerCase().indexOf(q)>=0;}).slice(0,8);
-  panel.classList.add("on");
-  if(!res.length){ panel.innerHTML='<div class="fav-empty">No encontré nada con esa palabra. Prueba con compositor, obra, era o forma.</div>'; return; }
-  panel.innerHTML=res.map(function(x,i){return '<div class="search-item" onclick="goSearch('+i+')"><div><div class="search-type">'+x.type+'</div><div class="search-title">'+x.title+'</div><div class="search-desc">'+x.desc+'</div></div><button class="save-btn" onclick="event.stopPropagation();saveFavorite(\''+esc(x.type)+'\',\''+esc(x.title)+'\',\''+esc(x.desc)+'\')">♡ Guardar</button></div>';}).join('');
-  window._lastSearch=res;
+function renderGlobalSearch(query){
+  const normalize = text => text.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const q = normalize(query.trim());
+  const panel = document.getElementById("search-panel");
+  panel.replaceChildren();
+  panel.classList.toggle("on", Boolean(q));
+  if(!q) return;
+  const items = window._searchIndex || [];
+  const searchable = value => normalize(value + " " + (window.fermataEnglish ? window.fermataEnglish(value) : ""));
+  const matches = items.filter(x => searchable(x.title).includes(q));
+  const other = items.filter(x => !matches.includes(x) && (searchable(x.desc) + " " + searchable(x.type)).includes(q));
+  const results = matches.concat(other).slice(0,8);
+  if(!results.length) panel.textContent = "No hay coincidencias. Prueba con otro título o apellido.";
+  results.forEach(item => {
+    const button = document.createElement("button");
+    button.className = "catalog-result";
+    const label = document.createElement("small");
+    label.textContent = item.type;
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    button.append(label,title);
+    button.onclick = () => openCatalogItem(item);
+    panel.append(button);
+  });
 }
-function goSearch(i){
-  var x=(window._lastSearch||[])[i]; if(!x)return;
-  showTab(x.tab);
-  setTimeout(function(){
-    if(x.tab==="formas") selForma(x.id);
-    if(x.tab==="compositores") selComp(x.id);
-    var el=document.getElementById((x.tab==="formas"?"f-":x.tab==="compositores"?"cc-":"")+x.id);
-    if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
-  },120);
+function openCatalogItem(item){
+  showTab(item.tab);
+  if(item.tab === "compositores"){
+    filtrarComp("todos", document.querySelector(".cfbtn"));
+    selComp(item.id);
+  }else if(item.tab === "formas"){
+    selForma(item.id);
+    document.getElementById("fp").scrollIntoView({block:"start"});
+  }else{
+    const card = document.getElementById("tld-"+item.id);
+    if(!card.classList.contains("on")) toggleTl(item.id);
+    card.scrollIntoView({block:"start"});
+  }
 }
-function closeSearch(){ var p=document.getElementById("search-panel"); if(p)p.classList.remove("on"); }
-function clearSearch(){ var s=document.getElementById("global-search"); if(s)s.value=""; closeSearch(); }
+function closeSearch(){ document.getElementById("search-panel").classList.remove("on"); }
+let lastDiscovery;
 function randomDiscovery(){
-  var obras=[];
-  FORMAS.forEach(function(f){(f.ejemplos||[]).forEach(function(o){if(o.yt)obras.push({title:o.t,yt:o.yt});});});
-  COMPOSITORES.forEach(function(c){(c.obras||[]).forEach(function(o){if(o.yt)obras.push({title:o.t+" — "+c.name,yt:o.yt});else if(c.era){obras.push({title:o.t+" — "+c.name,yt:"https://www.youtube.com/results?search_query="+encodeURIComponent(o.t+" "+c.name+" classical music")});}});});
-  if(!obras.length) return;
-  var x=obras[Math.floor(Math.random()*obras.length)];
-  window.open(x.yt,"_blank","noopener");
+  const works = window._searchIndex.filter(item => item.type === "Obra" && item !== lastDiscovery);
+  const item = works[Math.floor(Math.random()*works.length)];
+  if(!item) return;
+  lastDiscovery = item;
+  const dialog = document.getElementById("discovery");
+  document.getElementById("discovery-title").textContent = item.title;
+  document.getElementById("discovery-note").textContent = item.desc;
+  document.getElementById("discovery-open").onclick = () => { dialog.close(); openCatalogItem(item); };
+  document.getElementById("discovery-listen").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(item.title);
+  if(!dialog.open) dialog.showModal();
 }
 function initDynamic(){
   buildSearchIndex(); updateFavCount(); renderFavs();
@@ -1688,12 +1596,8 @@ buildPuzzle();
 initDynamic();
 
 
-/* ===== YOUTUBE SEARCH INTEGRATION =====
-   Pon tu API key de YouTube Data API v3 aquí.
-   Obtén una gratis en: https://console.cloud.google.com
-   (APIs & Services → YouTube Data API v3 → Credenciales → Crear API Key)
-*/
-var YOUTUBE_API_KEY = 'AIzaSyAoVrP3TwarFHIO0eJFrG0_eNcSo9RxngM';
+// La clave opcional de YouTube se configura en el navegador de cada visitante.
+var YOUTUBE_API_KEY = '';
 
 function escapeHtml(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
@@ -1718,8 +1622,8 @@ function saveYtKey(){
   var inp=document.getElementById('yt-key-inp');
   if(!inp) return;
   YOUTUBE_API_KEY=inp.value.trim();
-  localStorage.setItem('ytApiKey', YOUTUBE_API_KEY);
-  openMusicPicker(document.getElementById('music-title').textContent.replace('🎵 ',''));
+  try { localStorage.setItem('ytApiKey', YOUTUBE_API_KEY); } catch {}
+  openMusicPicker(document.getElementById('music-title').textContent.replace('♩ ',''));
 }
 
 async function openMusicPicker(q){
@@ -1727,7 +1631,9 @@ async function openMusicPicker(q){
   if(!q) return;
 
   // Restore saved key
-  if(!YOUTUBE_API_KEY) YOUTUBE_API_KEY=localStorage.getItem('ytApiKey')||'';
+  if (!YOUTUBE_API_KEY) {
+    try { YOUTUBE_API_KEY = localStorage.getItem('ytApiKey') || ''; } catch {}
+  }
 
   var m=document.getElementById('music-modal');
   var title=document.getElementById('music-title');
@@ -1735,7 +1641,7 @@ async function openMusicPicker(q){
   var body=document.getElementById('music-body');
   if(!m||!body) return;
 
-  title.textContent='🎵 '+q;
+  title.textContent='♩ '+q;
   sub.textContent='Resultados de YouTube';
   m.classList.add('on');
 
@@ -1745,7 +1651,7 @@ async function openMusicPicker(q){
   if(!YOUTUBE_API_KEY){
     body.innerHTML=
       '<div class="music-apikey-box">' +
-        '<strong style="color:var(--ink)">🔑 API Key de YouTube (opcional)</strong><br>' +
+        '<strong style="color:var(--ink)">◈ API Key de YouTube (opcional)</strong><br>' +
         'Con una key gratuita de Google Cloud los resultados aparecen aquí dentro. Sin key, te lleva directo a YouTube.' +
         '<input id="yt-key-inp" placeholder="AIza..." />' +
         '<div style="display:flex;gap:8px;margin-top:.6rem;flex-wrap:wrap">' +
@@ -1756,13 +1662,13 @@ async function openMusicPicker(q){
     return;
   }
 
-  body.innerHTML='<div class="music-loading">⏳ Buscando en YouTube...</div>';
+  body.innerHTML='<div class="music-loading">Buscando en YouTube...</div>';
 
   try{
     var results = await new Promise(function(resolve, reject){
       var cbName = 'ytCb_'+Date.now();
       var script = document.createElement('script');
-      var timeout = setTimeout(function(){ reject(new Error('Timeout — verifica tu API key')); script.remove(); delete window[cbName]; }, 8000);
+      var timeout = setTimeout(function(){ reject(new Error('Se agotó el tiempo de espera. Revisa tu clave de API')); script.remove(); delete window[cbName]; }, 8000);
       window[cbName] = function(data){
         clearTimeout(timeout);
         script.remove();
@@ -1805,16 +1711,16 @@ async function openMusicPicker(q){
 
   }catch(err){
     body.innerHTML=
-      '<div class="music-empty">⚠️ '+escapeHtml(err.message)+'<br><br>Verifica tu API key o busca directamente en YouTube.</div>'+
+      '<div class="music-empty">◈ '+escapeHtml(err.message)+'<br><br>Verifica tu API key o busca directamente en YouTube.</div>'+
       '<div style="margin-top:.75rem;text-align:center"><a class="music-yt-open" href="'+ytUrl+'" target="_blank" rel="noopener">▶ Abrir en YouTube</a></div>';
   }
 }
 
 document.addEventListener('click',function(e){
   var a=e.target.closest && e.target.closest('a[href]');
-  if(!a) return;
+  if(!a || a.closest('#music-modal, #discovery')) return;
   var href=a.getAttribute('href')||'';
-  if(href.indexOf('youtube.com/results?search_query=')>=0 || href.indexOf('open.spotify.com/search/')>=0){
+  if(href.indexOf('youtube.com/results?search_query=')>=0){
     e.preventDefault();
     e.stopPropagation();
     openMusicPicker(decodeMusicQueryFromUrl(href));
@@ -1836,5 +1742,28 @@ document.addEventListener('click',function(e){
   </div>
 </div>
 
+<dialog class="archive-dialog" id="collection" aria-labelledby="collection-title">
+  <div class="dialog-head"><h2 id="collection-title">Mi colección</h2><button class="close-dialog" onclick="this.closest('dialog').close()" aria-label="Cerrar colección">×</button></div>
+  <div id="fav-list"></div>
+</dialog>
+<dialog class="archive-dialog" id="discovery" aria-labelledby="discovery-title">
+  <div class="dialog-head"><div class="program-label">Obra sorpresa</div><button class="close-dialog" onclick="this.closest('dialog').close()" aria-label="Cerrar obra sorpresa">×</button></div>
+  <h2 id="discovery-title"></h2><p id="discovery-note"></p>
+  <div class="discovery-actions"><button class="play-clip" id="discovery-open">Ver ficha</button><a id="discovery-listen" target="_blank" rel="noopener">Buscar en YouTube ↗</a><button class="text-action" onclick="randomDiscovery()">Otra obra</button></div>
+</dialog>
+<dialog class="archive-dialog" id="credits" aria-labelledby="credits-title">
+  <div class="dialog-head"><h2 id="credits-title">Créditos de la selección</h2><button class="close-dialog" onclick="this.closest('dialog').close()" aria-label="Cerrar créditos">×</button></div>
+  <p>La selección reproduce los primeros 30 segundos de cada grabación, con un fundido al final.</p>
+  <ul>
+    <li><strong>Beethoven.</strong> Orquesta Sinfónica de Fulda, dirección de Simon Schindler. <a href="https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_Symphonie_5_c-moll_-_1._Allegro_con_brio.ogg">Grabación original</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Beethoven.jpg">Retrato de Joseph Karl Stieler</a>.</li>
+    <li><strong>Bach.</strong> Violonchelo, Fopseh. <a href="https://commons.wikimedia.org/wiki/File:Bach_Cello_Suite_1_Prelude_(BWV_1007)_Played_by_Chris.ogg">Grabación original</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. <a href="https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg">Retrato de Elias Gottlob Haussmann</a>.</li>
+    <li><strong>Mozart.</strong> Advent Chamber Orchestra, dirección de Roxanna Pavel Goldstein. <a href="https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg">Grabación original</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Mozart-Lange.jpg">Retrato de Joseph Lange</a>.</li>
+  </ul>
+  <p>Los fragmentos conservan la licencia indicada para cada grabación. Las portadas adaptan retratos de dominio público.</p>
+</dialog>
+
+<script src="escucha.js"></script>
+<script src="english.js"></script>
+<script src="idioma.js"></script>
 </body>
 </html>
